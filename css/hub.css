@@ -1,9 +1,9 @@
 /* VOICE: ruhig, persönlich, wie das Inhaltsverzeichnis eines Notizbuchs
    IDEA: ein dunkler Buchrücken-Einband, auf dem die farbigen Register der Bereiche stecken
    PICTURE: große Kacheln in den Farben der Bereiche, jede mit eigenem Symbol
-   COLOUR and TYPE: Einband #1E2420, Creme #F3ECDF, Terrakotta #A4522E, Olive #5C6B3A; Fraunces + Source Sans 3
+   COLOUR and TYPE: Einband #1E2420, Creme #F3ECDF, Terrakotta #A4522E, Olive #5C6B3A, Nachtblau #2D4A7A; Fraunces + Source Sans 3
    LAYOUT: Datum und Titel oben, Kachelraster 2 Spalten, Konto darunter */
-:root{color-scheme:dark;--bg:#1E2420;--ink:#F3ECDF;--soft:#AFB3A6;--line:rgba(243,236,223,.16);--card:#283029;--werk:#A4522E;--rez:#5C6B3A;--ok:#9DB36E;--err:#E07A5F}
+:root{color-scheme:dark;--bg:#1E2420;--ink:#F3ECDF;--soft:#AFB3A6;--line:rgba(243,236,223,.16);--card:#283029;--werk:#A4522E;--rez:#5C6B3A;--sport:#2D4A7A;--ok:#9DB36E;--err:#E07A5F}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Source Sans 3',system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,input{font:inherit;color:inherit}
@@ -25,7 +25,9 @@ h1{margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(4
 .tile .n{font-size:14px;opacity:.85;margin-top:2px}
 .tile.werk{background:linear-gradient(160deg,#B4613B,var(--werk) 55%,#8C4224)}
 .tile.rez{background:linear-gradient(160deg,#6B7B46,var(--rez) 55%,#4A572E)}
-.tile.werk::after,.tile.rez::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08)}
+.tile.sport{background:linear-gradient(160deg,#3A5C93,var(--sport) 55%,#1E3459)}
+.tile.sport .name::after{content:"";display:block;width:28px;height:4px;border-radius:2px;background:#C6F24E;margin-top:6px}
+.tile.werk::after,.tile.rez::after,.tile.sport::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08)}
 .tile.soon{background:none;border:1.5px dashed var(--line);color:var(--soft);box-shadow:none}
 .tile.soon .ico{top:14px}
 @media(prefers-reduced-motion:no-preference){.tile:not(.soon){transition:transform .15s}.tile:not(.soon):active{transform:scale(.97)}}

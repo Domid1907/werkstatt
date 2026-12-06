@@ -8,6 +8,7 @@ und gleicht sich über Supabase zwischen Handy und PC ab. Ein Startscreen führt
 |---|---|---|
 | Werkstatt | `werkstatt/` | Ideenboard für Handwerks- und Kunstprojekte: Foto, Kategorien, Werkzeuge, Materialien, Vorgehensweise, Quelle |
 | Rezepte („Domis Küche“) | `rezepte/` | Kochbuch: Foto, Zutaten, Zubereitung, Quelle. Suche findet Gerichte auch über ihre Zutaten |
+| Sport | `sport/` | Wochenplan zum Abhaken, Trainingspläne, Intervall-Timer mit Tönen, Ernährung |
 
 Jeder Bereich hat seinen eigenen Look, Login und Sync sind gemeinsam (Startscreen > Konto & Sync).
 
@@ -40,3 +41,14 @@ damit installierte Apps die neue Version laden.
 | `js/areas.js` | Liste der Bereiche mit ihren Tabellen |
 | `sw.js` | Offline-Cache für alle Bereiche |
 | `vendor/supabase-2.119.0.js` | supabase-js, lokal eingebunden für Offline-Betrieb |
+
+## Sport und Claude
+Pläne, Zirkel, Ernährung und die Häkchen jeder Woche liegen als JSON in der Tabelle `sport` (Spalten `kind` und `data`).
+Das Format steht oben in `sport/defaults.js`. Claude kann diese Einträge über Supabase direkt ändern, z. B.:
+- `kind = 'week'`: `data.days` ersetzt den Plan nur für diese Woche (Ausfall, Wanderung), `data.note` erscheint als Coach-Hinweis.
+- `kind = 'plan'` oder `'circuit'`: Plan bzw. Zirkel dauerhaft ändern.
+- `kind = 'nutrition'`: Ernährungsseite.
+Wichtig bei Änderungen per SQL: `updated_at` auf die aktuelle Zeit in Millisekunden setzen (größer als der alte Wert), sonst behält ein Gerät seine lokale Fassung.
+Die Startinhalte aus `sport/defaults.js` legt die App beim ersten Öffnen selbst an und lädt sie hoch.
+
+Timer: Bildschirm bleibt während des Timers an (Wake Lock). Töne sind kurze WAV-Klänge, damit Spotify unter Android nur kurz leiser wird.
