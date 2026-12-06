@@ -19,6 +19,8 @@ const byId = id => items.find(i => i.id === id && !i.deleted);
 const settings = () => (byId(SportDefaults.ID.settings) || { data: {} }).data;
 const plans = () => byKind('plan').sort((a, b) => (a.data.order || 99) - (b.data.order || 99));
 const activePlan = () => byId(settings().activePlan) || plans()[0];
+const ORDER = Object.values(SportDefaults.ID);
+const circuitsSorted = () => byKind('circuit').sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
 const circuit = id => {
   const c = byId(id); if (!c || c.kind !== 'circuit') return null;
   if (!Array.isArray(c.data.exercises)) c.data = { ...c.data, exercises: [] };
@@ -169,7 +171,7 @@ function renderPlan() {
   $('plans').innerHTML = plans().map(p => `<button class="pl" aria-pressed="${act && p.id === act.id}" data-p="${esc(p.id)}"><small>${esc(p.data.tag || '')}${act && p.id === act.id ? ' · aktiv' : ''}</small><b>${esc(p.data.name)}</b></button>`).join('');
   $('why').innerHTML = act && act.data.why && act.data.why.length ? `<div class="why"><b>Warum so</b><ul>${act.data.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : '';
   $('planWeek').innerHTML = act ? `<div class="pw">${(act.data.days || []).map((list, i) => `<div class="r"><b>${DS[i]}</b><div class="pills">${list.map(s => `<span class="pill cat-${esc(s.cat)}">${esc(s.title)}</span>`).join('')}</div></div>`).join('')}</div>` : '';
-  $('circuits').innerHTML = byKind('circuit').map(c => {
+  $('circuits').innerHTML = circuitsSorted().map(c => {
     const d = circuit(c.id).data;
     return `<details class="circ col-${esc(d.color || 'lime')}"><summary><span class="sw"></span><div><h3>${esc(d.name)}</h3><small>${d.work}/${d.rest} s · ${d.exercises.length || d.rounds + ' Intervalle'}${d.exercises.length ? ' Übungen' : ''} · ${fmtDur(totalSecs(d))}</small></div></summary>
       <div class="in">${d.note ? `<p>${esc(d.note)}</p>` : ''}${d.exercises.length ? `<ol class="exs">${d.exercises.map(e => `<li><span><b>${esc(e.name)}</b>${e.cue ? `<small>${esc(e.cue)}</small>` : ''}</span></li>`).join('')}</ol>` : ''}
@@ -206,7 +208,7 @@ function phases(d) {
   const ex = d.exercises && d.exercises.length ? d.exercises : null;
   const list = [];
   if (d.mode === 'serie' && ex) ex.forEach((e, ei) => { for (let r = 0; r < d.rounds; r++) list.push({ ex: e, label: e.name + ' · ' + (r + 1) + '/' + d.rounds, last: r === d.rounds - 1 }); });
-  else if (ex) for (let r = 0; r < d.rounds; r++) ex.forEach((e, ei) => list.push({ ex: e, label: 'Runde ' + (r + 1) + '/' + d.rounds, last: ei === ex.length - 1 && r < d.rounds - 1 }));
+  else if (ex) for (let r = 0; r < d.rounds; r++) ex.forEach((e, ei) => list.push({ ex: e, label: (d.rounds > 1 ? 'Runde ' + (r + 1) + '/' + d.rounds + ' · ' : 'Übung ') + (ei + 1) + '/' + ex.length, last: ei === ex.length - 1 && r < d.rounds - 1 }));
   else for (let r = 0; r < d.rounds; r++) list.push({ ex: { name: 'Übung' }, label: 'Intervall ' + (r + 1) + '/' + d.rounds });
   const out = [{ type: 'prep', dur: d.prep ?? 10, ex: list[0].ex, n: -1 }];
   list.forEach((w, i) => {
@@ -222,13 +224,13 @@ function phases(d) {
 const totalSecs = (d, rounds) => phases({ ...d, rounds: rounds || d.rounds }).reduce((a, p) => a + p.dur, 0);
 
 function renderTimer() {
-  const cs = byKind('circuit');
+  const cs = circuitsSorted();
   if (!circuit(opt.circuit) && cs.length) opt.circuit = cs[0].id;
   $('tPick').innerHTML = cs.map(c => `<button class="chip" aria-pressed="${c.id === opt.circuit}" data-c="${esc(c.id)}">${esc(c.data.short || c.data.name)}</button>`).join('');
   const d = cfg(opt.circuit); if (!d) return;
   $('tWork').textContent = d.work + 's'; $('tRest').textContent = d.rest + 's'; $('tRounds').textContent = d.rounds;
   $('tRoundsL').textContent = d.mode === 'serie' ? 'Runden je Übung' : d.exercises.length ? 'Durchgänge' : 'Intervalle';
-  $('tTotal').textContent = 'Gesamt ' + fmtDur(totalSecs(d));
+  $('tTotal').textContent = 'Gesamt ' + fmtDur(totalSecs(d)) + ' inkl. ' + (d.prep ?? 10) + ' s Vorlauf';
   $('tEx').innerHTML = d.exercises.map(e => `<li>${esc(e.name)}</li>`).join('');
   $('oBeep').checked = opt.beep; $('oVoice').checked = opt.voice; $('oVib').checked = opt.vib;
 }
@@ -331,7 +333,7 @@ function finish() {
 }
 function stopRun() {
   if (R) clearInterval(R.iv);
-  R = null; $('run').hidden = true; document.body.style.overflow = ''; releaseScreen();
+  R = null; $('run').hidden = true; $('toast').hidden = true; document.body.style.overflow = ''; releaseScreen();
   try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
 }
 $('rPause').addEventListener('click', () => {

@@ -131,7 +131,7 @@ h1,h2,h3,.cond{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;
 .targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .tg{background:var(--card);border-radius:16px;padding:14px}
 .tg small{display:block;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
-.tg b{display:block;font:800 30px/1.1 'Barlow Condensed',sans-serif;color:var(--lime);margin:2px 0}
+.tg b{display:block;font:800 28px/1.1 'Barlow Condensed',sans-serif;color:var(--lime);margin:2px 0}
 .tg span{font-size:14px;color:var(--mute);line-height:1.3;display:block}
 .intro{font-size:17px;margin:0}
 .fs{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px}

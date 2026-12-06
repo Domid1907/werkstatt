@@ -145,8 +145,8 @@ const SportDefaults = (() => {
     intro: 'Mit 72 kg auf 186 cm bist du schlank. Muskeln wachsen nur mit leichtem Kalorienüberschuss und genug Protein. Der häufigste Fehler: an Trainingstagen zu wenig essen.',
     targets: [
       { label: 'Protein', value: '130 g', note: '1,8 g pro kg, auf 4 Mahlzeiten à 30 bis 35 g' },
-      { label: 'Kalorien', value: '3.000 bis 3.300', note: 'Schätzung: Bedarf plus 300 kcal. Die Waage entscheidet.' },
-      { label: 'Zunahme', value: '0,2 bis 0,3 kg', note: 'pro Woche. 2 Wochen nichts: plus 200 kcal' },
+      { label: 'Kalorien', value: '≈ 3.150', note: 'Schätzung 3.000 bis 3.300 kcal: Bedarf plus 300. Die Waage entscheidet.' },
+      { label: 'Zunahme', value: '0,25 kg', note: 'pro Woche. 2 Wochen nichts: plus 200 kcal' },
       { label: 'Wasser', value: '3 l', note: 'plus 0,5 l je Trainingsstunde' }
     ],
     sections: [
