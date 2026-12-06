@@ -28,12 +28,15 @@ const circuit = id => {
 };
 
 async function seed() {
-  // Einmal pro Gerät: Startinhalte anlegen. updatedAt 1, damit jede Version aus der Cloud gewinnt.
-  if (await Store.getMeta('seedV') === 1) return;
+  // Startinhalte anlegen bzw. auf neue Version bringen. Einträge, die du oder Claude geändert habt
+  // (updatedAt größer als die Startversion), bleiben unangetastet. Jede neuere Cloud-Version gewinnt.
+  const V = SportDefaults.version || 1;
+  if ((await Store.getMeta('seedV') || 0) >= V) return;
   for (const d of SportDefaults.items) {
-    if (!(await Store.get(d.id))) await Store.put({ id: d.id, kind: d.kind, data: d.data, createdAt: 1, updatedAt: 1, deleted: false, dirty: true });
+    const local = await Store.get(d.id);
+    if (!local || (local.updatedAt || 0) < V) await Store.put({ id: d.id, kind: d.kind, data: d.data, createdAt: 1, updatedAt: V, deleted: false, dirty: true });
   }
-  await Store.setMeta('seedV', 1);
+  await Store.setMeta('seedV', V);
 }
 async function load() { items = await Store.all(); loaded = true; render(); }
 async function save(item) {
