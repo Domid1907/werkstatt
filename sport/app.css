@@ -172,10 +172,10 @@ h1,h2,h3,.cond{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;
 .run[data-p=work] .btn:not(.ghost){background:#0E1726;color:var(--lime)}
 .run:not([data-p=work]) .btn:not(.ghost){background:var(--ink);color:var(--bg)}
 .run .btn.ghost{background:none;color:inherit}
-.done{position:absolute;inset:0;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px}
-.done .phase{color:var(--lime)}
-.done .btn{width:100%;max-width:360px}
-.run .done .btn:not(.ghost){background:var(--lime);color:var(--bg)}
+.fin{position:absolute;inset:0;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px}
+.fin .phase{color:var(--lime)}
+.fin .btn{width:100%;max-width:360px}
+.run .fin .btn:not(.ghost){background:var(--lime);color:var(--bg)}
 
 /* Blatt, Hinweis */
 .overlay{position:fixed;inset:0;background:rgba(5,10,18,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
