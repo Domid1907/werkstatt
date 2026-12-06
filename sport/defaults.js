@@ -120,7 +120,7 @@ const SportDefaults = (() => {
   const SPRINT_LANG = '10 min einlaufen, dann 8 × 40 s Sprint, 20 s Pause.';
   const SPRINT_KURZ = '5 min einlaufen, 5 × 40 s Sprint, 20 s Pause. Nicht bis zur Erschöpfung, abends ist Training.';
   const plans = [
-    { id: ID.plusSaison, data: { name: 'Saison', tag: 'Original plus', order: 0,
+    { id: ID.plusSaison, data: { name: 'Saison', tag: 'Original plus', order: 6,
       why: [
         'Dein Original-Plan, unverändert in Aufbau und Sprints (40/20).',
         'Neu: Mo und Mi nach dem Core-Zirkel 8 min Sprung & Schulter. Sprünge für Explosivität, Schulterübungen gegen Probleme beim Schmetterball.',
@@ -135,7 +135,7 @@ const SportDefaults = (() => {
       [X('p18', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
       [X('p19', 'team', 'Spiel'), X('p20', 'dehnen', 'Dehnen', { circuit: ID.dehnen })]
     ] } },
-    { id: ID.plusNeben, data: { name: 'Nicht-Saison', tag: 'Original plus', order: 0.5,
+    { id: ID.plusNeben, data: { name: 'Nicht-Saison', tag: 'Original plus', order: 5,
       why: [
         'Dein Original-Plan, unverändert in Aufbau und Sprints (40/20).',
         'Neu: Mo und Mi nach dem Core-Zirkel 8 min Sprung & Schulter.'
@@ -149,7 +149,7 @@ const SportDefaults = (() => {
       [X('q18', 'ausdauer', 'Ausdauerlauf'), X('q19', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
       [X('q20', 'dehnen', 'Dehnen', { circuit: ID.dehnen })]
     ] } },
-    { id: ID.saison, data: { name: 'Saison', tag: 'Coach', order: 1,
+    { id: ID.saison, data: { name: 'Saison', tag: 'Coach', order: 4,
       why: [
         'Sprints (40/20) an 4 Tagen: Mittwoch 8 Runden, an Fußballtagen morgens nur 5, damit du abends frisch bist.',
         'Montag nach dem Spiel nur Oberkörper, Beine erholen sich. Samstag Ruhetag mit Dehnen.',
@@ -165,7 +165,7 @@ const SportDefaults = (() => {
       [S('frei', 'Ruhetag', { detail: 'Locker bewegen: Spaziergang, Beach ohne Druck.' }), X('n3', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
       [S('team', 'Spiel'), D()]
     ] } },
-    { id: ID.neben, data: { name: 'Nicht-Saison', tag: 'Coach', order: 2,
+    { id: ID.neben, data: { name: 'Nicht-Saison', tag: 'Coach', order: 3,
       why: [
         'Sprints Mo und Fr (40/20), Bergsprints Mi, Intervall-Lauf Do: Schnelligkeit und Beinkraft.',
         '3 Krafttage (Power A, B, Ganzkörper kompakt): Hier baust du die meiste Muskulatur auf. Sprints immer vor der Kraft, solange die Beine frisch sind.',
@@ -180,7 +180,7 @@ const SportDefaults = (() => {
       [S('ausdauer', 'Ausdauerlauf', { detail: '45 bis 60 min locker, du kannst dabei reden.' }), D()],
       [S('frei', 'Ruhetag', { detail: 'Optional: Wandern, Beachvolleyball, Basketball.' }), X('n6', 'dehnen', 'Dehnen', { circuit: ID.dehnen })]
     ] } },
-    { id: ID.origSaison, data: { name: 'Saison', tag: 'Original', order: 3, days: [
+    { id: ID.origSaison, data: { name: 'Saison', tag: 'Original', order: 2, days: [
       [S('ausdauer', 'Sprints', { time: 'morgens' }), S('kraft', 'Core-Zirkel', { circuit: ID.core }), D()],
       [S('ausdauer', 'Sprints', { time: 'morgens' }), S('team', 'Fußballtraining', { time: 'abends' }), D()],
       [S('ausdauer', 'Seilspringen', { time: 'morgens', circuit: ID.seil }), S('kraft', 'Core-Zirkel', { circuit: ID.core }), D()],
@@ -189,7 +189,7 @@ const SportDefaults = (() => {
       [D()],
       [S('team', 'Spiel'), D()]
     ] } },
-    { id: ID.origNeben, data: { name: 'Nicht-Saison', tag: 'Original', order: 4, days: [
+    { id: ID.origNeben, data: { name: 'Nicht-Saison', tag: 'Original', order: 1, days: [
       [S('ausdauer', 'Sprints', { time: 'morgens' }), S('kraft', 'Core-Zirkel', { circuit: ID.core }), D()],
       [S('ausdauer', 'Sprints', { time: 'morgens' }), S('ausdauer', 'Schwimmen'), D()],
       [S('ausdauer', 'Seilspringen', { time: 'morgens', circuit: ID.seil }), S('kraft', 'Core-Zirkel', { circuit: ID.core }), D()],
@@ -239,5 +239,5 @@ const SportDefaults = (() => {
     { id: ID.settings, kind: 'settings', data: { activePlan: ID.plusSaison } }
   ];
   // Version erhöhen, wenn sich die Startinhalte ändern: unveränderte Einträge werden dann ersetzt
-  return { ID, items, version: 3 };
+  return { ID, items, version: 4 };
 })();
