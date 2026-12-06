@@ -9,8 +9,14 @@ und gleicht sich über Supabase zwischen Handy und PC ab. Ein Startscreen führt
 | Werkstatt | `werkstatt/` | Ideenboard für Handwerks- und Kunstprojekte: Foto, Kategorien, Werkzeuge, Materialien, Vorgehensweise, Quelle |
 | Rezepte („Domis Küche“) | `rezepte/` | Kochbuch: Foto, Zutaten, Zubereitung, Quelle. Suche findet Gerichte auch über ihre Zutaten |
 | Sport | `sport/` | Wochenplan zum Abhaken, Trainingspläne, Intervall-Timer mit Tönen, Ernährung |
+| Reisen („Domis Atlas“) | `reisen/` | Weltkarte mit Spots (Ort aus echter Karte gewählt, Fotos, Beschreibung, beste Reisezeit, Dauer, Tipps, Quellen), bereiste Länder grün, Export als Text für die Routenplanung mit Claude |
 
 Jeder Bereich hat seinen eigenen Look, Login und Sync sind gemeinsam (Startscreen > Konto & Sync).
+
+**Reisen:** Die Karte kommt von [OpenFreeMap](https://openfreemap.org) (OpenStreetMap-Daten), die Ortssuche von
+[Photon](https://photon.komoot.io). Beides ist kostenlos und braucht keinen API-Key, aber Internet. Spots und Länder
+sind auch offline in der Liste lesbar. Ländergrenzen: Natural Earth (gemeinfrei), Kartenbibliothek: MapLibre GL JS
+(`vendor/`, BSD-Lizenz).
 
 ## Einrichtung
 1. **Supabase:** im SQL Editor `supabase/setup.sql` ausführen (mehrfaches Ausführen schadet nicht).

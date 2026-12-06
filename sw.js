@@ -1,13 +1,15 @@
 // Service Worker: hält die ganze App (Startscreen und alle Bereiche) offline verfügbar.
 // Bei jeder Änderung an der App VERSION erhöhen.
-const VERSION = 'lifestyle-v2.1.3';
+const VERSION = 'lifestyle-v2.2.0';
 const SHELL = [
   './', 'index.html', 'css/hub.css', 'js/hub.js',
   'config.js', 'js/store.js', 'js/sync.js', 'js/areas.js', 'vendor/supabase-2.119.0.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'werkstatt/', 'werkstatt/index.html', 'werkstatt/app.css', 'werkstatt/app.js',
   'rezepte/', 'rezepte/index.html', 'rezepte/app.css', 'rezepte/app.js',
-  'sport/', 'sport/index.html', 'sport/app.css', 'sport/app.js', 'sport/defaults.js'
+  'sport/', 'sport/index.html', 'sport/app.css', 'sport/app.js', 'sport/defaults.js',
+  'reisen/', 'reisen/index.html', 'reisen/app.css', 'reisen/app.js', 'reisen/countries.geojson',
+  'vendor/maplibre-gl-5.24.1.js', 'vendor/maplibre-gl-5.24.1.css'
 ];
 const FONTS = 'werkstatt-fonts';
 

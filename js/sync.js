@@ -54,6 +54,8 @@ const Cloud = (() => {
 })();
 
 // Abgleich eines Bereichs: Tabelle in Supabase <-> lokaler Store. Fotos liegen im gemeinsamen Bucket "photos".
+// Ein Eintrag hat entweder ein Foto (photoId) oder mehrere (photoIds).
+const photoIdsOf = i => (i ? (Array.isArray(i.photoIds) ? i.photoIds.filter(Boolean) : (i.photoId ? [i.photoId] : [])) : []);
 function makeSync({ store, table, toRow, fromRow }) {
   let running = null, again = false;
   let onStatus = () => {}, onChange = () => {};
@@ -72,12 +74,13 @@ function makeSync({ store, table, toRow, fromRow }) {
       for (const r of data) {
         const local = await store.get(r.id);
         if (local && local.dirty && local.updatedAt >= Number(r.updated_at)) { since = r.server_updated; continue; }
+        const remote = fromRow(r), keep = photoIdsOf(remote);
         if (r.deleted) {
           if (local) { await store.remove(r.id); changed = true; }
-          if (r.photo_id) await store.removePhoto(r.photo_id);
+          for (const pid of new Set([...keep, ...photoIdsOf(local)])) await store.removePhoto(pid);
         } else {
-          if (local && local.photoId && local.photoId !== r.photo_id) await store.removePhoto(local.photoId);
-          await store.put(fromRow(r)); changed = true;
+          for (const pid of photoIdsOf(local)) if (!keep.includes(pid)) await store.removePhoto(pid);
+          await store.put(remote); changed = true;
         }
         since = r.server_updated;
       }
@@ -90,11 +93,11 @@ function makeSync({ store, table, toRow, fromRow }) {
   async function push(client, uid) {
     const items = (await store.all()).filter(i => i.dirty);
     for (const i of items) {
-      if (i.photoId && !i.deleted) {
-        const p = await store.getPhoto(i.photoId);
+      if (!i.deleted) for (const pid of photoIdsOf(i)) {
+        const p = await store.getPhoto(pid);
         if (p && !p.uploaded) {
           const { error } = await client.storage.from('photos')
-            .upload(photoPath(i.photoId), p.blob, { upsert: true, contentType: 'image/jpeg' });
+            .upload(photoPath(pid), p.blob, { upsert: true, contentType: 'image/jpeg' });
           if (error) throw error;
           await store.putPhoto({ ...p, uploaded: true });
         }
@@ -102,7 +105,8 @@ function makeSync({ store, table, toRow, fromRow }) {
       const { error } = await client.from(table).upsert(toRow(i, uid));
       if (error) throw error;
       if (i.deleted) {
-        if (i.photoId) await client.storage.from('photos').remove([photoPath(i.photoId)]).catch(() => {});
+        const pids = photoIdsOf(i);
+        if (pids.length) await client.storage.from('photos').remove(pids.map(photoPath)).catch(() => {});
         await store.remove(i.id);
       } else {
         const now = await store.get(i.id);
@@ -119,9 +123,12 @@ function makeSync({ store, table, toRow, fromRow }) {
   async function fetchPhotos(client) {
     let changed = false;
     for (const i of await store.all()) {
-      if (!i.photoId || i.deleted || await store.getPhoto(i.photoId)) continue;
-      const { data, error } = await client.storage.from('photos').download(photoPath(i.photoId));
-      if (!error && data) { await store.putPhoto({ id: i.photoId, blob: data, uploaded: true }); changed = true; }
+      if (i.deleted) continue;
+      for (const pid of photoIdsOf(i)) {
+        if (await store.getPhoto(pid)) continue;
+        const { data, error } = await client.storage.from('photos').download(photoPath(pid));
+        if (!error && data) { await store.putPhoto({ id: pid, blob: data, uploaded: true }); changed = true; }
+      }
     }
     return changed;
   }

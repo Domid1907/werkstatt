@@ -4,6 +4,7 @@ const Areas = (() => {
   const werkStore = makeStore('domis-werkstatt', 'ideas');
   const rezStore = makeStore('domis-rezepte', 'recipes');
   const sportStore = makeStore('domis-sport', 'items');
+  const reiseStore = makeStore('domis-reisen', 'items');
   return {
     werkstatt: {
       store: werkStore,
@@ -46,6 +47,20 @@ const Areas = (() => {
         }),
         fromRow: x => ({
           id: x.id, kind: x.kind || '', data: x.data || {}, createdAt: Number(x.created_at) || 0,
+          updatedAt: Number(x.updated_at) || 0, deleted: !!x.deleted, dirty: false
+        })
+      })
+    },
+    reisen: {
+      store: reiseStore,
+      sync: makeSync({
+        store: reiseStore, table: 'travel',
+        toRow: (i, uid) => ({
+          id: i.id, user_id: uid, kind: i.kind || '', data: i.data || {}, photo_ids: i.photoIds || [],
+          created_at: i.createdAt || 0, updated_at: i.updatedAt || 0, deleted: !!i.deleted
+        }),
+        fromRow: x => ({
+          id: x.id, kind: x.kind || '', data: x.data || {}, photoIds: x.photo_ids || [], createdAt: Number(x.created_at) || 0,
           updatedAt: Number(x.updated_at) || 0, deleted: !!x.deleted, dirty: false
         })
       })
