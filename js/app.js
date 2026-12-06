@@ -1,6 +1,6 @@
 // Domis Werkstatt: Oberfläche. Alle Daten kommen aus dem lokalen Speicher, Sync läuft im Hintergrund.
 {
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 const $ = id => document.getElementById(id);
 const PH = '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -1,5 +1,5 @@
 // Service Worker: hält die App offline verfügbar. Bei jeder Änderung an der App VERSION erhöhen.
-const VERSION = 'werkstatt-v1.0.1';
+const VERSION = 'werkstatt-v1.0.2';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'config.js', 'js/store.js', 'js/sync.js', 'js/app.js',
   'vendor/supabase-2.119.0.js', 'manifest.webmanifest',
