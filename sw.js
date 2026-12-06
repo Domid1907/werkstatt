@@ -1,5 +1,5 @@
 // Service Worker: hält die App offline verfügbar. Bei jeder Änderung an der App VERSION erhöhen.
-const VERSION = 'werkstatt-v1.0.0';
+const VERSION = 'werkstatt-v1.0.1';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'config.js', 'js/store.js', 'js/sync.js', 'js/app.js',
   'vendor/supabase-2.119.0.js', 'manifest.webmanifest',
@@ -12,7 +12,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(k => k !== VERSION && k !== FONTS).map(k => caches.delete(k))
+    keys.filter(k => k.startsWith('werkstatt-') && k !== VERSION && k !== FONTS).map(k => caches.delete(k))
   )).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
