@@ -1,0 +1,56 @@
+-- Domis Werkstatt: einmalig im Supabase SQL Editor ausführen.
+
+-- 1) Tabelle für Ideen
+create table if not exists public.ideas (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  title text not null default '',
+  tags text[] not null default '{}',
+  tools text not null default '',
+  materials text not null default '',
+  steps text not null default '',
+  link text not null default '',
+  photo_id text,
+  created_at bigint not null,
+  updated_at bigint not null,
+  deleted boolean not null default false,
+  server_updated timestamptz not null default now()
+);
+create index if not exists ideas_user_server_updated on public.ideas (user_id, server_updated);
+
+-- Zeitstempel des Servers bei jeder Änderung setzen (Grundlage für den Abgleich)
+create or replace function public.ideas_touch() returns trigger
+language plpgsql set search_path = '' as $$
+begin new.server_updated := now(); return new; end; $$;
+drop trigger if exists ideas_touch on public.ideas;
+create trigger ideas_touch before insert or update on public.ideas
+for each row execute function public.ideas_touch();
+
+-- 2) Zugriffsschutz: jeder sieht und ändert nur seine eigenen Ideen
+alter table public.ideas enable row level security;
+drop policy if exists "eigene Ideen lesen" on public.ideas;
+drop policy if exists "eigene Ideen anlegen" on public.ideas;
+drop policy if exists "eigene Ideen ändern" on public.ideas;
+drop policy if exists "eigene Ideen löschen" on public.ideas;
+create policy "eigene Ideen lesen" on public.ideas for select to authenticated using ((select auth.uid()) = user_id);
+create policy "eigene Ideen anlegen" on public.ideas for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "eigene Ideen ändern" on public.ideas for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "eigene Ideen löschen" on public.ideas for delete to authenticated using ((select auth.uid()) = user_id);
+
+-- 3) Privater Foto-Speicher, ein Ordner pro Nutzer
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('photos', 'photos', false, 10485760, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do nothing;
+
+drop policy if exists "eigene Fotos lesen" on storage.objects;
+drop policy if exists "eigene Fotos hochladen" on storage.objects;
+drop policy if exists "eigene Fotos ändern" on storage.objects;
+drop policy if exists "eigene Fotos löschen" on storage.objects;
+create policy "eigene Fotos lesen" on storage.objects for select to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "eigene Fotos hochladen" on storage.objects for insert to authenticated
+  with check (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "eigene Fotos ändern" on storage.objects for update to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "eigene Fotos löschen" on storage.objects for delete to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text);

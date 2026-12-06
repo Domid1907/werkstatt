@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Domis Werkstatt</title>
+<meta name="theme-color" content="#F3ECDF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Werkstatt">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="wrap" style="padding-top:env(safe-area-inset-top)">
+
+<!-- Übersicht -->
+<div id="vList">
+  <header class="top toprow">
+    <div><p id="count">Lädt …</p><h1>Domis Werkstatt</h1></div>
+    <button class="sync" id="syncBtn" data-s="off" aria-label="Synchronisation und Konto"><i></i><span id="syncT">Nur lokal</span></button>
+  </header>
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Ideen durchsuchen" aria-label="Ideen durchsuchen" autocomplete="off">
+  </label>
+  <nav class="chips" id="chips" aria-label="Kategorien"></nav>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>
+    <h2 id="emptyT">Noch keine Ideen</h2>
+    <p id="emptyP">Leg deine erste Idee über das Plus unten an.</p>
+  </div>
+</div>
+
+<!-- Kategorien -->
+<div id="vCats" hidden>
+  <header class="top"><p>Nach Kategorie stöbern</p><h1>Kategorien</h1></header>
+  <ul class="catlist" id="catlist"></ul>
+  <div class="empty" id="catEmpty" hidden><p>Noch keine Kategorien. Du vergibst sie beim Anlegen einer Idee.</p></div>
+</div>
+
+<!-- Projektseite -->
+<div id="vDetail" hidden>
+  <div class="hero" id="dHero"></div>
+  <div class="sheet">
+    <div>
+      <div class="tags" id="dTags"></div>
+      <h1 id="dTitle" style="margin-top:10px"></h1>
+      <a class="src" id="dLink" target="_blank" rel="noopener" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1"/><path d="M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg>
+        <span id="dLinkT"></span>
+      </a>
+      <p id="dLinkPlain" hidden style="margin:10px 0 0;color:var(--soft);overflow-wrap:anywhere"></p>
+    </div>
+    <section class="blk"><h3>Werkzeuge</h3><p id="dTools"></p></section>
+    <section class="blk"><h3>Materialien</h3><p id="dMat"></p></section>
+    <section class="blk"><h3>Vorgehensweise</h3><p id="dSteps"></p></section>
+  </div>
+  <div style="padding:20px 0"><button class="btn" id="dEdit" style="width:100%">Idee bearbeiten</button></div>
+</div>
+
+<!-- Bearbeiten -->
+<div id="vEdit" hidden>
+  <header class="top"><p id="eSub">Neue Idee</p><h1 id="eHead">Idee anlegen</h1></header>
+  <form class="edit" id="form" novalidate>
+    <div class="field">
+      <span class="lab">Foto</span>
+      <div class="photo">
+        <div class="ph" id="ePrev"></div>
+        <div class="row">
+          <label class="pick"><input type="file" accept="image/*" capture="environment" id="fCam">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Kamera</label>
+          <label class="pick"><input type="file" accept="image/*" id="fGal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>Galerie</label>
+        </div>
+      </div>
+    </div>
+    <div class="field"><label for="fTitle">Titel</label><input id="fTitle" required maxlength="120" placeholder="z. B. Schneidebrett aus Eiche"></div>
+    <div class="field"><label for="fTags">Kategorien</label><input id="fTags" placeholder="z. B. Holz, Küche" autocomplete="off"><small>Mehrere mit Komma trennen</small><div class="sugg" id="sugg"></div></div>
+    <div class="field"><label for="fTools">Werkzeuge</label><textarea id="fTools" placeholder="Eins pro Zeile"></textarea></div>
+    <div class="field"><label for="fMat">Materialien</label><textarea id="fMat" placeholder="Eins pro Zeile"></textarea></div>
+    <div class="field"><label for="fSteps">Vorgehensweise</label><textarea id="fSteps" style="min-height:170px" placeholder="1. …"></textarea></div>
+    <div class="field"><label for="fLink">Link zur Quelle</label><input id="fLink" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></div>
+    <div class="row"><button type="button" class="btn ghost" id="eCancel">Abbrechen</button><button type="submit" class="btn" id="eSave">Speichern</button></div>
+    <button type="button" class="btn danger" id="eDel" hidden>Idee löschen</button>
+  </form>
+</div>
+
+<!-- Sync & Konto -->
+<div id="vSync" hidden>
+  <header class="top"><p>Einstellungen</p><h1>Sync &amp; Konto</h1></header>
+  <div class="panel" id="pState">
+    <h2 id="sHead">Nur auf diesem Gerät</h2>
+    <p id="sText">Deine Ideen werden auf diesem Gerät gespeichert und funktionieren auch offline.</p>
+    <div class="row" id="sActs" hidden><button class="btn" id="sNow">Jetzt synchronisieren</button><button class="btn ghost" id="sOut">Abmelden</button></div>
+  </div>
+  <form class="panel" id="loginForm" novalidate>
+    <h2>Anmelden für Cloud-Sync</h2>
+    <p>Mit deinem Supabase-Konto werden Ideen und Fotos zwischen Handy und PC abgeglichen.</p>
+    <div class="field"><label for="lMail">E-Mail</label><input id="lMail" type="email" autocomplete="username" inputmode="email"></div>
+    <div class="field"><label for="lPass">Passwort</label><input id="lPass" type="password" autocomplete="current-password" minlength="8"></div>
+    <div class="row"><button type="submit" class="btn" id="lIn">Anmelden</button><button type="button" class="btn ghost" id="lUp">Konto erstellen</button></div>
+  </form>
+  <div class="panel">
+    <h2>Datei-Export &amp; Import</h2>
+    <p>Alle Ideen inklusive Fotos als Datei speichern oder wieder einlesen. Funktioniert auch ohne Anmeldung und offline.</p>
+    <div class="row"><button class="btn ghost" id="bExp" type="button">Exportieren</button><label class="pick"><input type="file" accept="application/json,.json" id="bImp">Importieren</label></div>
+  </div>
+  <details class="panel" id="cfgBox">
+    <summary style="font-weight:600;cursor:pointer">Supabase-Verbindung</summary>
+    <p>Nur nötig, wenn die App noch nicht mit deinem Supabase-Projekt verbunden ist.</p>
+    <div class="field"><label for="cUrl">Project URL</label><input id="cUrl" placeholder="https://xxxx.supabase.co" autocomplete="off"></div>
+    <div class="field"><label for="cKey">Publishable key (anon)</label><input id="cKey" autocomplete="off"></div>
+    <button class="btn ghost" id="cSave" type="button">Verbindung speichern</button>
+  </details>
+  <p style="text-align:center;color:var(--soft);font-size:13px;margin:20px 0" id="ver"></p>
+</div>
+
+</div>
+
+<nav class="nav" id="nav" aria-label="Hauptmenü">
+  <button id="nIdeas" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Ideen</button>
+  <button class="add" id="nAdd" aria-label="Neue Idee anlegen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="nCats"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>Kategorien</button>
+</nav>
+
+<div class="overlay" id="dlg" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <h2 id="dlgT">Idee löschen?</h2><p style="margin:0 0 18px;color:var(--soft)">Die Idee und ihr Foto sind danach auf allen Geräten weg.</p>
+  <div class="row"><button class="btn ghost" id="dlgNo">Behalten</button><button class="btn" id="dlgYes" style="background:#9B2C1F">Löschen</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase-2.119.0.js"></script>
+<script src="js/store.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

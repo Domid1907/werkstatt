@@ -1,0 +1,81 @@
+/* VOICE: ruhiges Werkstatt-Notizbuch, persönlich, aufgeräumt
+   IDEA: Ideenkarten wie eingeklebte Notizzettel in einem Werkstattbuch
+   PICTURE: die Fotos der Stücke selbst, 2 Spalten, gleich hoch
+   COLOUR and TYPE: Papier #F3ECDF, Tinte #2E241B, Terrakotta #A4522E; Fraunces + Source Sans 3
+   LAYOUT: Kopf, Suche, Kategorie-Chips, Raster, schwebende Menüleiste unten */
+:root{color-scheme:light;--ok:#4F6B3A;--bg:#F3ECDF;--card:#FBF7F0;--ink:#2E241B;--soft:#6E5E4C;--line:#CDBFA8;--acc:#A4522E;--acc2:#7E3B1F;--bar:#2E241B}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+[hidden]{display:none!important}
+.serif{font-family:Fraunces,Georgia,serif}
+header.top{padding:28px 4px 10px;border-bottom:1px dashed var(--line)}
+header.top p{margin:0 0 2px;font-size:14px;color:var(--soft)}
+h1{margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(30px,6vw,40px);line-height:1.08;text-wrap:balance}
+.search{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;margin-top:14px;border-radius:24px;background:var(--card);border:1px solid var(--line);color:var(--soft)}
+.search input{border:0;background:transparent;flex:1;height:100%;outline:none;font-size:16px;color:var(--ink)}
+.chips{display:flex;gap:8px;padding:14px 0;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;height:38px;padding:0 16px;border-radius:19px;border:1px solid var(--line);background:transparent;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:var(--card);border-radius:6px;overflow:hidden;box-shadow:0 1px 0 #D9CCB6,0 6px 14px rgba(70,50,30,.08)}
+.ph{aspect-ratio:1/1;width:100%;background:#E4D7C2;display:flex;align-items:center;justify-content:center;color:rgba(46,36,27,.35);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .meta{padding:10px 12px 12px;height:62px}
+.card .tag{margin:0 0 2px;font-size:12px;font-weight:600;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;padding:48px 16px;color:var(--soft)}
+.empty h2{font-family:Fraunces,Georgia,serif;color:var(--ink);font-size:24px;margin:12px 0 6px}
+.btn{height:50px;padding:0 20px;border-radius:8px;border:0;background:var(--acc);color:var(--card);font-weight:600;font-size:16px}
+.btn:hover{background:var(--acc2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:#9B2C1F;border:1px solid #D8B3A8}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(420px,calc(100% - 32px));height:68px;border-radius:34px;background:var(--bar);display:flex;align-items:center;justify-content:space-around;padding:0 12px;box-shadow:0 10px 30px rgba(46,36,27,.25);z-index:5}
+.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#BFB2A0;min-width:76px;height:56px;justify-content:center}
+.nav button[aria-current=page]{color:#FBF7F0}
+.nav .add{width:54px;min-width:54px;height:54px;border-radius:27px;background:var(--acc);color:#FBF7F0}
+.catlist{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.catlist button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 18px;border-radius:8px;border:0;background:var(--card);box-shadow:0 1px 0 #D9CCB6;font-size:17px;font-family:Fraunces,Georgia,serif}
+.catlist span.n{font-family:'Source Sans 3',sans-serif;font-size:14px;color:var(--soft)}
+.hero{position:relative;margin:0 -16px;height:min(56vh,420px);background:#E4D7C2;display:flex;align-items:center;justify-content:center;color:rgba(46,36,27,.35);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.round{position:absolute;top:16px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(251,247,240,.94);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.sheet{position:relative;margin:-28px 0 0;background:var(--card);border-radius:8px;box-shadow:0 1px 0 #D9CCB6,0 10px 24px rgba(70,50,30,.08);padding:24px 20px 28px;display:flex;flex-direction:column;gap:22px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tagb{font-size:12px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:4px;padding:2px 8px;background:none}
+.src{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:600;color:var(--acc);overflow-wrap:anywhere}
+section.blk{border-top:1px dashed var(--line);padding-top:16px}
+section.blk h3{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px}
+section.blk p{margin:0;white-space:pre-line;color:#4A3D30;overflow-wrap:anywhere}
+section.blk p.none{color:var(--soft);font-style:italic}
+form.edit{display:flex;flex-direction:column;gap:18px;padding-top:20px}
+.field label,.field .lab{display:block;font-weight:600;margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:12px 14px;font-size:16px}
+.field textarea{min-height:110px;resize:vertical}
+.field small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+.photo{border:1px dashed var(--line);border-radius:8px;background:var(--card);padding:12px;display:flex;flex-direction:column;gap:12px}
+.photo .ph{aspect-ratio:4/3;border-radius:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.pick{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sugg button{height:32px;padding:0 12px;border-radius:16px;border:1px dashed var(--line);background:none;font-size:14px}
+.overlay{position:fixed;inset:0;background:rgba(46,36,27,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+.dialog{background:var(--card);border-radius:10px;padding:22px;max-width:360px;width:100%}
+.dialog h2{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-size:22px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:8px;font-size:15px;z-index:11;max-width:calc(100% - 32px)}
+.note{background:#EFE3CF;border-radius:8px;padding:10px 14px;font-size:14px;color:#4A3D30;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:scale(.98)}}
+.toprow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sync{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--soft);flex:none}
+.sync i{width:8px;height:8px;border-radius:4px;background:#B9AA94;display:block}
+.sync[data-s=ok] i{background:var(--ok)}.sync[data-s=busy] i{background:var(--acc)}.sync[data-s=err] i{background:#9B2C1F}
+.panel{background:var(--card);border-radius:8px;box-shadow:0 1px 0 #D9CCB6;padding:18px;margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.panel h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:20px}
+.panel p{margin:0;color:var(--soft);font-size:15px}
+.panel .field input{background:var(--bg)}
