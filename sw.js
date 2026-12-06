@@ -1,6 +1,6 @@
 // Service Worker: hält die ganze App (Startscreen und alle Bereiche) offline verfügbar.
 // Bei jeder Änderung an der App VERSION erhöhen.
-const VERSION = 'lifestyle-v2.2.0';
+const VERSION = 'lifestyle-v2.2.1';
 const SHELL = [
   './', 'index.html', 'css/hub.css', 'js/hub.js',
   'config.js', 'js/store.js', 'js/sync.js', 'js/areas.js', 'vendor/supabase-2.119.0.js', 'manifest.webmanifest',

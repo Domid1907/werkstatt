@@ -113,8 +113,7 @@ async function load() {
   visitedRows = all.filter(x => x.kind === 'country' && x.data && x.data.cc);
   for (const p of await Store.allPhotos()) if (!urls.has(p.id) && p.blob) urls.set(p.id, URL.createObjectURL(p.blob));
   loaded = true;
-  const n = spots.length;
-  $('nSpots').textContent = n === 1 ? '1 Spot' : n + ' Spots';
+  drawCatBar();
   paintMap();
   route(true);
 }
@@ -126,6 +125,31 @@ async function setVisited(cc, on) {
   await load(); Sync.soon();
   toast(on ? countryName(cc) + ' ist jetzt grün markiert' : countryName(cc) + ' nicht mehr markiert');
 }
+
+/* ---------- Kategorie-Filter: blendet Spots anderer Kategorien auf Karte und in Listen aus ---------- */
+const catFilter = new Set(JSON.parse(localStorage.getItem('reisen-filter') || '[]').filter(k => CAT[k]));
+const shown = () => catFilter.size ? spots.filter(s => catFilter.has(s.data.cat)) : spots;
+const chips = used => [{ k: '', l: 'Alle' }, ...used].map(c => {
+  const n = c.k ? spots.filter(s => s.data.cat === c.k).length : spots.length;
+  const on = c.k ? catFilter.has(c.k) : !catFilter.size;
+  return `<button type="button" data-a="cat" data-k="${c.k}" aria-pressed="${on}">${c.k ? ico(c.d, 15) : ''}${esc(c.l)} <span class="cn">${n}</span></button>`;
+}).join('');
+function drawCatBar() {
+  for (const k of [...catFilter]) if (!spots.some(s => s.data.cat === k)) catFilter.delete(k); // gelöschte Kategorien vergessen
+  const used = CATS.filter(c => spots.some(s => s.data.cat === c.k));
+  $('cbar').innerHTML = used.length > 1 ? chips(used) : '';
+  $('cbar').hidden = used.length < 2;
+  document.body.classList.toggle('hasbar', used.length > 1);
+  const n = shown().length, all = spots.length;
+  $('nSpots').textContent = catFilter.size ? n + ' von ' + all : (all === 1 ? '1 Spot' : all + ' Spots');
+}
+function toggleCat(k) {
+  if (!k) catFilter.clear(); else if (catFilter.has(k)) catFilter.delete(k); else catFilter.add(k);
+  localStorage.setItem('reisen-filter', JSON.stringify([...catFilter]));
+  drawCatBar(); paintMap();
+  if (curH === 'liste') renderList(); else { const m = curH.match(/^land-([A-Z]{2})$/); if (m) renderLand(m[1]); }
+}
+$('cbar').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) toggleCat(b.dataset.k); });
 
 /* ---------- Karte ---------- */
 let map = null, mapReady = false;
@@ -221,7 +245,7 @@ function paintMap() {
   const v = [...visited()];
   map.setFilter('visited-fill', ['in', ['get', 'c'], ['literal', v]]);
   map.setFilter('visited-line', ['in', ['get', 'c'], ['literal', v]]);
-  map.getSource('spots').setData({ type: 'FeatureCollection', features: spots.map(s => ({ type: 'Feature', properties: { id: s.id, name: s.data.name || '' }, geometry: { type: 'Point', coordinates: [s.data.lon, s.data.lat] } })) });
+  map.getSource('spots').setData({ type: 'FeatureCollection', features: shown().map(s => ({ type: 'Feature', properties: { id: s.id, name: s.data.name || '' }, geometry: { type: 'Point', coordinates: [s.data.lon, s.data.lat] } })) });
   map.setFilter('spot-sel', ['==', ['get', 'id'], selId || '']);
   map.getSource('cand').setData({ type: 'FeatureCollection', features: cand && (curH === 'ort' || curH === 'neu') ? [{ type: 'Feature', properties: { name: '' }, geometry: { type: 'Point', coordinates: [cand.lon, cand.lat] } }] : [] });
 }
@@ -463,7 +487,7 @@ function spotRow(s) {
 }
 
 function renderLand(cc) {
-  const on = visited().has(cc), list = spots.filter(s => s.data.cc === cc);
+  const on = visited().has(cc), list = shown().filter(s => s.data.cc === cc);
   openSheet(`<h2><span class="flag">${flag(cc)}</span> ${esc(countryName(cc))}</h2>
     <div class="vis${on ? ' on' : ''}"><span><b>Schon bereist</b><br><small>${on ? 'Auf der Karte grün markiert' : 'Antippen, um das Land grün zu markieren'}</small></span>
       <button class="sw" type="button" role="switch" aria-checked="${on}" aria-label="Schon bereist" data-a="vis" data-cc="${esc(cc)}"></button></div>
@@ -472,16 +496,15 @@ function renderLand(cc) {
     ${list.some(s => s.data.cat === 'land') ? '' : `<div class="acts"><button class="btn ghost" type="button" data-a="wholeland" data-cc="${esc(cc)}">Ganzes Land als Spot merken</button></div>`}`);
 }
 
-let listCat = '';
 function renderList() {
   const v = visited(), byCc = new Map();
-  for (const s of spots) { if (listCat && s.data.cat !== listCat) continue; const k = s.data.cc || ''; if (!byCc.has(k)) byCc.set(k, []); byCc.get(k).push(s); }
+  for (const s of shown()) { const k = s.data.cc || ''; if (!byCc.has(k)) byCc.set(k, []); byCc.get(k).push(s); }
   const groups = [...byCc.entries()].sort((a, b) => countryName(a[0]).localeCompare(countryName(b[0]), 'de'));
   const nC = new Set(spots.map(s => s.data.cc).filter(Boolean)).size;
   const used = CATS.filter(c => spots.some(s => s.data.cat === c.k));
   openSheet(`<h2>Meine Spots</h2>
     <div class="stats"><div><b>${spots.length}</b><span>Spots</span></div><div><b>${nC}</b><span>Länder mit Spots</span></div><div><b>${v.size}</b><span>Länder bereist</span></div></div>
-    ${used.length > 1 ? `<div class="filters">${[{ k: '', l: 'Alle' }, ...used].map(c => `<button type="button" data-a="cat" data-k="${c.k}" aria-pressed="${listCat === c.k}">${esc(c.l)}</button>`).join('')}</div>` : ''}
+    ${used.length > 1 ? `<div class="filters">${chips(used)}</div>` : ''}
     ${groups.length ? groups.map(([cc, list]) => `<div class="grp"><h3><span class="flag">${flag(cc)}</span> ${esc(countryName(cc))}${v.has(cc) ? '<span class="chip v">bereist</span>' : ''}</h3><ul class="items">${list.map(spotRow).join('')}</ul></div>`).join('')
       : `<p class="none" style="margin-top:16px">${spots.length ? 'Keine Spots in dieser Kategorie.' : 'Noch keine Spots. Such oben einen Ort oder drück lange auf die Karte.'}</p>`}
     ${v.size ? `<h3 class="sec">Schon bereist</h3><div class="filters" style="flex-wrap:wrap">${[...v].sort((a, b) => countryName(a).localeCompare(countryName(b), 'de')).map(cc => `<button type="button" data-a="land" data-cc="${esc(cc)}"><span class="flag">${flag(cc)}</span> ${esc(countryName(cc))}</button>`).join('')}</div>` : ''}`, true);
@@ -640,7 +663,7 @@ $('sBody').addEventListener('click', async e => {
   else if (a === 'new') location.hash = 'neu';
   else if (a === 'here') { const c = here.list[+b.dataset.i]; here = null; pick(c); }
   else if (a === 'vis') setVisited(b.dataset.cc, b.getAttribute('aria-checked') !== 'true');
-  else if (a === 'cat') { listCat = b.dataset.k; renderList(); }
+  else if (a === 'cat') toggleCat(b.dataset.k);
   else if (a === 'wholeland') {
     const cc = b.dataset.cc, f = countries && countries.features.find(x => x.properties.c === cc);
     const [w, s, ea, n] = f ? f.bbox : [0, 0, 0, 0];
