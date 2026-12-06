@@ -1,6 +1,6 @@
 // Lifestyle: Startscreen. Zeigt die Bereiche, verwaltet Konto und Sync für alle Bereiche gemeinsam.
 {
-const APP_VERSION = '2.0.1';
+const APP_VERSION = '2.1.0';
 const $ = id => document.getElementById(id);
 const list = Object.values(Areas);
 const states = new Map();
@@ -31,7 +31,7 @@ function renderKonto() {
   const u = Cloud.user(), cfg = Cloud.config();
   $('sHead').textContent = u ? 'Cloud-Sync aktiv' : 'Nur auf diesem Gerät';
   $('sText').textContent = u ? 'Angemeldet als ' + (u.email || 'unbekannt') + '. Änderungen werden automatisch abgeglichen, sobald du online bist.'
-    : 'Alles liegt auf diesem Gerät und funktioniert auch offline. Melde dich an, um Werkstatt und Rezepte mit anderen Geräten abzugleichen.';
+    : 'Alles liegt auf diesem Gerät und funktioniert auch offline. Melde dich an, um alle Bereiche mit anderen Geräten abzugleichen.';
   $('sActs').hidden = !u; $('loginForm').hidden = !!u || !Cloud.ready();
   if (document.activeElement !== $('cUrl') && document.activeElement !== $('cKey')) { $('cUrl').value = cfg.url; $('cKey').value = cfg.key; }
   $('cfgBox').open = !Cloud.ready();

@@ -1,4 +1,4 @@
--- Lifestyle (Werkstatt, Rezepte): im Supabase SQL Editor ausführen. Mehrfaches Ausführen schadet nicht.
+-- Lifestyle (Werkstatt, Rezepte, Sport): im Supabase SQL Editor ausführen. Mehrfaches Ausführen schadet nicht.
 
 -- 1) Tabelle für Ideen
 create table if not exists public.ideas (
@@ -85,3 +85,30 @@ create policy "eigene Rezepte lesen" on public.recipes for select to authenticat
 create policy "eigene Rezepte anlegen" on public.recipes for insert to authenticated with check ((select auth.uid()) = user_id);
 create policy "eigene Rezepte ändern" on public.recipes for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy "eigene Rezepte löschen" on public.recipes for delete to authenticated using ((select auth.uid()) = user_id);
+
+-- 5) Tabelle für Sport (Pläne, Zirkel, Wochen-Häkchen, Ernährung). Inhalt als JSON in "data", Art in "kind".
+create table if not exists public.sport (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  kind text not null default '',
+  data jsonb not null default '{}'::jsonb,
+  created_at bigint not null,
+  updated_at bigint not null,
+  deleted boolean not null default false,
+  server_updated timestamptz not null default now()
+);
+create index if not exists sport_user_server_updated on public.sport (user_id, server_updated);
+drop trigger if exists sport_touch on public.sport;
+create trigger sport_touch before insert or update on public.sport
+for each row execute function public.ideas_touch();
+
+alter table public.sport enable row level security;
+grant select, insert, update, delete on public.sport to authenticated;
+drop policy if exists "eigener Sport lesen" on public.sport;
+drop policy if exists "eigener Sport anlegen" on public.sport;
+drop policy if exists "eigener Sport ändern" on public.sport;
+drop policy if exists "eigener Sport löschen" on public.sport;
+create policy "eigener Sport lesen" on public.sport for select to authenticated using ((select auth.uid()) = user_id);
+create policy "eigener Sport anlegen" on public.sport for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "eigener Sport ändern" on public.sport for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "eigener Sport löschen" on public.sport for delete to authenticated using ((select auth.uid()) = user_id);

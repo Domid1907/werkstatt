@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sport</title>
+<meta name="theme-color" content="#0E1726">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lifestyle">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css?v=2.1.0">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="../" aria-label="Zurück zum Startscreen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Lifestyle</a>
+    <a class="sync" id="syncBtn" href="../#konto" data-s="off" aria-label="Synchronisation und Konto"><i></i><span id="syncT">Nur lokal</span></a>
+  </div>
+  <header class="mast">
+    <p class="kicker" id="kicker">Sport</p>
+    <h1 id="title">Diese Woche</h1>
+  </header>
+
+  <!-- Woche -->
+  <section id="vWoche">
+    <div class="weeknav">
+      <button class="iconbtn" id="wPrev" type="button" aria-label="Vorherige Woche"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="wk"><b id="wKw"></b><span id="wRange"></span></div>
+      <button class="iconbtn" id="wNext" type="button" aria-label="Nächste Woche"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="score" id="score"></div>
+    <div id="coachNote"></div>
+    <div id="days"></div>
+    <p class="hint">Einheit fällt aus oder der Plan soll angepasst werden? Schreib Claude im Projekt „Sport“. Die Änderung kommt per Sync in die App.</p>
+  </section>
+
+  <!-- Plan -->
+  <section id="vPlan" hidden>
+    <h2 class="sec">Aktiver Plan</h2>
+    <div class="plans" id="plans"></div>
+    <div id="why"></div>
+    <div id="planWeek"></div>
+    <h2 class="sec">Zirkel</h2>
+    <div id="circuits"></div>
+  </section>
+
+  <!-- Timer -->
+  <section id="vTimer" hidden>
+    <h2 class="sec">Zirkel wählen</h2>
+    <div class="chips" id="tPick"></div>
+    <div class="tcard">
+      <div class="steps">
+        <div class="stepper"><span>Übung</span><div><button type="button" data-k="work" data-d="-5" aria-label="Übung kürzer">−</button><b id="tWork"></b><button type="button" data-k="work" data-d="5" aria-label="Übung länger">+</button></div></div>
+        <div class="stepper"><span>Pause</span><div><button type="button" data-k="rest" data-d="-5" aria-label="Pause kürzer">−</button><b id="tRest"></b><button type="button" data-k="rest" data-d="5" aria-label="Pause länger">+</button></div></div>
+        <div class="stepper"><span id="tRoundsL">Durchgänge</span><div><button type="button" data-k="rounds" data-d="-1" aria-label="Weniger">−</button><b id="tRounds"></b><button type="button" data-k="rounds" data-d="1" aria-label="Mehr">+</button></div></div>
+      </div>
+      <p class="total" id="tTotal"></p>
+      <ol class="exlist" id="tEx"></ol>
+      <div class="toggles">
+        <label class="tog"><input type="checkbox" id="oBeep"><span>Töne</span></label>
+        <label class="tog"><input type="checkbox" id="oVoice"><span>Ansage nächste Übung</span></label>
+        <label class="tog"><input type="checkbox" id="oVib"><span>Vibration</span></label>
+      </div>
+      <button class="btn big" id="tStart" type="button">Start</button>
+      <button class="btn ghost" id="tTest" type="button">Ton testen</button>
+    </div>
+    <p class="hint">Der Bildschirm bleibt während des Timers an. Die Töne sind kurz: Spotify wird dabei kurz leiser und läuft weiter. Bitte einmal mit Kopfhörern testen.</p>
+  </section>
+
+  <!-- Ernährung -->
+  <section id="vEssen" hidden>
+    <div id="food"></div>
+    <a class="btn ghost wide" href="../rezepte/">Zu deinen Rezepten</a>
+    <p class="hint">Fragen zu Ernährung, Rezeptideen oder Anpassungen: im Projekt „Sport“ an Claude.</p>
+  </section>
+</div>
+
+<nav class="tabs" aria-label="Bereiche im Sport">
+  <a href="#woche" data-v="woche"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg>Woche</a>
+  <a href="#plan" data-v="plan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v6M18 9v6M3 11v2M21 11v2M6 12h12"/></svg>Plan</a>
+  <a href="#timer" data-v="timer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg>Timer</a>
+  <a href="#essen" data-v="essen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.5 0-8-3.5-8-8 0-3 2-5 4.5-5 1.5 0 2.5.7 3.5.7S14 8 15.5 8C18 8 20 10 20 13c0 4.5-3.5 8-8 8z"/><path d="M12 8.7C12 6 13 4 15 3"/></svg>Essen</a>
+</nav>
+
+<!-- Laufender Timer -->
+<div class="run" id="run" data-p="prep" hidden>
+  <div class="runtop">
+    <span id="rInfo"></span>
+    <button class="iconbtn" id="rStop" type="button" aria-label="Timer beenden"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="bar" id="rBar"></div>
+  <div class="runmid">
+    <p class="phase" id="rPhase">Bereit</p>
+    <p class="secs" id="rSecs">10</p>
+    <p class="ex" id="rEx"></p>
+    <p class="cue" id="rCue"></p>
+    <p class="next" id="rNext"></p>
+  </div>
+  <div class="runbot">
+    <span id="rLeft"></span>
+    <div class="row">
+      <button class="btn ghost" id="rSkip" type="button">Überspringen</button>
+      <button class="btn" id="rPause" type="button">Pause</button>
+    </div>
+  </div>
+  <div class="done" id="rDone" hidden>
+    <p class="phase">Geschafft</p>
+    <p class="secs small" id="rDoneT"></p>
+    <button class="btn big" id="rCheck" type="button" hidden>Einheit abhaken</button>
+    <button class="btn ghost" id="rClose" type="button">Schließen</button>
+  </div>
+</div>
+
+<!-- Blatt für Einheit / Aktivität -->
+<div class="overlay" id="sheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div id="shBody"></div>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="../config.js?v=2.1.0"></script>
+<script src="../vendor/supabase-2.119.0.js?v=2.1.0"></script>
+<script src="../js/store.js?v=2.1.0"></script>
+<script src="../js/sync.js?v=2.1.0"></script>
+<script src="../js/areas.js?v=2.1.0"></script>
+<script src="defaults.js?v=2.1.0"></script>
+<script src="app.js?v=2.1.0"></script>
+</body>
+</html>
