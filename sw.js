@@ -1,6 +1,6 @@
 // Service Worker: hält die ganze App (Startscreen und alle Bereiche) offline verfügbar.
 // Bei jeder Änderung an der App VERSION erhöhen.
-const VERSION = 'lifestyle-v2.0.0';
+const VERSION = 'lifestyle-v2.0.1';
 const SHELL = [
   './', 'index.html', 'css/hub.css', 'js/hub.js',
   'config.js', 'js/store.js', 'js/sync.js', 'js/areas.js', 'vendor/supabase-2.119.0.js', 'manifest.webmanifest',
@@ -11,7 +11,7 @@ const SHELL = [
 const FONTS = 'werkstatt-fonts';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
@@ -32,8 +32,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== self.location.origin) return; // Supabase-Anfragen nie cachen
-  // App-Dateien: zuerst Netz (für Updates), offline aus dem Cache
-  e.respondWith(fetch(req).then(r => {
+  // App-Dateien: zuerst Netz am Browser-Cache vorbei (für Updates), offline aus dem Cache
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
     if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
     return r;
   }).catch(async () => (await caches.match(req, { ignoreSearch: true })) ||
