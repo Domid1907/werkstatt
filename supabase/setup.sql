@@ -28,6 +28,7 @@ for each row execute function public.ideas_touch();
 
 -- 2) Zugriffsschutz: jeder sieht und ändert nur seine eigenen Ideen
 alter table public.ideas enable row level security;
+grant select, insert, update, delete on public.ideas to authenticated;
 drop policy if exists "eigene Ideen lesen" on public.ideas;
 drop policy if exists "eigene Ideen anlegen" on public.ideas;
 drop policy if exists "eigene Ideen ändern" on public.ideas;
