@@ -26,7 +26,10 @@ const SportDefaults = (() => {
     dehnen: '2b2ab321-6197-4ee4-90ae-5ef7edd050d8',
     quick: '219539cc-dd08-4d17-aef5-3f2f223e2172',
     speed: '71c8e54e-25e9-477c-8677-8d3af5789d5f',
-    hiit: '86454f08-6f21-47b3-b36e-0a7b6523b891'
+    hiit: '86454f08-6f21-47b3-b36e-0a7b6523b891',
+    plusSaison: 'e164af9a-1327-4ba9-8e86-35b245cba437',
+    plusNeben: '1a0a9092-8770-4937-b676-7dc7a0d29807',
+    sprung: 'db75935e-22d9-4b7e-84d0-9d4e6e4b8aae'
   };
 
   const circuits = [
@@ -55,6 +58,19 @@ const SportDefaults = (() => {
         { name: 'Superman-Zug', cue: 'Bauchlage, Arme gestreckt nach vorne, dann zum W nach hinten ziehen, Brust leicht abheben.' },
         { name: 'Außenrotation mit Miniband', cue: 'Miniband um die Handgelenke, Ellbogen am Körper, Unterarme nach außen drehen.' },
         { name: 'Shoulder Taps', cue: 'Hohe Plank, abwechselnd Schulter antippen, Hüfte kippt nicht.' }
+      ] } },
+    { id: ID.sprung, data: {
+      name: 'Sprung & Schulter', short: 'Sprung+', color: 'lime', mode: 'zirkel', work: 40, rest: 20, rounds: 1, prep: 10,
+      note: '8 min, abwechselnd Sprung und Schulter: Die Beine erholen sich, während die Schulter arbeitet. Direkt nach dem Core-Zirkel.',
+      exercises: [
+        { name: 'Squat Jumps', cue: 'Tief in die Hocke, explosiv hoch, weich landen.' },
+        { name: 'Außenrotation mit Miniband', cue: 'Band um die Handgelenke, Ellbogen am Körper, Unterarme nach außen drehen.' },
+        { name: 'Skater Jumps', cue: 'Weit seitlich springen, auf einem Bein stabil landen.' },
+        { name: 'Y-T-Heben in Bauchlage', cue: 'Arme gestreckt abwechselnd als Y und als T anheben, Daumen nach oben.' },
+        { name: 'Jumping Lunges', cue: 'Ausfallschritt, im Sprung die Beine wechseln.' },
+        { name: 'Pull-Aparts mit Miniband', cue: 'Arme gestreckt vor der Brust, Band auseinanderziehen.' },
+        { name: 'Weitsprünge', cue: 'Beidbeinig nach vorne, Arme mitschwingen, stabil landen, zurück gehen.' },
+        { name: 'Superman-Zug', cue: 'Bauchlage, Arme nach vorne, dann zum W nach hinten ziehen.' }
       ] } },
     { id: ID.core, data: {
       name: 'Dein Core-Zirkel (Original)', short: 'Core-Zirkel', color: 'sand', mode: 'serie', work: 20, rest: 10, rounds: 8, prep: 10,
@@ -104,6 +120,35 @@ const SportDefaults = (() => {
   const SPRINT_LANG = '10 min einlaufen, dann 8 × 40 s Sprint, 20 s Pause.';
   const SPRINT_KURZ = '5 min einlaufen, 5 × 40 s Sprint, 20 s Pause. Nicht bis zur Erschöpfung, abends ist Training.';
   const plans = [
+    { id: ID.plusSaison, data: { name: 'Saison', tag: 'Original plus', order: 0,
+      why: [
+        'Dein Original-Plan, unverändert in Aufbau und Sprints (40/20).',
+        'Neu: Mo und Mi nach dem Core-Zirkel 8 min Sprung & Schulter. Sprünge für Explosivität, Schulterübungen gegen Probleme beim Schmetterball.',
+        'Freitag ohne Sprünge, damit die Beine fürs Spiel frisch sind.'
+      ],
+      days: [
+      [X('p1', 'ausdauer', 'Sprints', { time: 'morgens', circuit: ID.hiit }), X('p2', 'kraft', 'Core-Zirkel', { circuit: ID.core }), X('p3', 'kraft', 'Sprung & Schulter', { circuit: ID.sprung }), X('p4', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('p5', 'ausdauer', 'Sprints', { time: 'morgens', circuit: ID.hiit }), X('p6', 'team', 'Fußballtraining', { time: 'abends' }), X('p7', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('p8', 'ausdauer', 'Seilspringen', { time: 'morgens', circuit: ID.seil }), X('p9', 'kraft', 'Core-Zirkel', { circuit: ID.core }), X('p10', 'kraft', 'Sprung & Schulter', { circuit: ID.sprung }), X('p11', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('p12', 'ausdauer', 'Sprints', { time: 'morgens', circuit: ID.hiit }), X('p13', 'team', 'Fußballtraining', { time: 'abends' }), X('p14', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('p15', 'ausdauer', 'Seilspringen', { time: 'morgens', circuit: ID.seil }), X('p16', 'kraft', 'Core-Zirkel', { circuit: ID.core }), X('p17', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('p18', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('p19', 'team', 'Spiel'), X('p20', 'dehnen', 'Dehnen', { circuit: ID.dehnen })]
+    ] } },
+    { id: ID.plusNeben, data: { name: 'Nicht-Saison', tag: 'Original plus', order: 0.5,
+      why: [
+        'Dein Original-Plan, unverändert in Aufbau und Sprints (40/20).',
+        'Neu: Mo und Mi nach dem Core-Zirkel 8 min Sprung & Schulter.'
+      ],
+      days: [
+      [X('q1', 'ausdauer', 'Sprints', { time: 'morgens', circuit: ID.hiit }), X('q2', 'kraft', 'Core-Zirkel', { circuit: ID.core }), X('q3', 'kraft', 'Sprung & Schulter', { circuit: ID.sprung }), X('q4', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('q5', 'ausdauer', 'Sprints', { time: 'morgens', circuit: ID.hiit }), X('q6', 'ausdauer', 'Schwimmen'), X('q7', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('q8', 'ausdauer', 'Seilspringen', { time: 'morgens', circuit: ID.seil }), X('q9', 'kraft', 'Core-Zirkel', { circuit: ID.core }), X('q10', 'kraft', 'Sprung & Schulter', { circuit: ID.sprung }), X('q11', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('q12', 'ausdauer', 'Sprints', { time: 'morgens', circuit: ID.hiit }), X('q13', 'ausdauer', 'Lauf'), X('q14', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('q15', 'ausdauer', 'Seilspringen', { time: 'morgens', circuit: ID.seil }), X('q16', 'kraft', 'Core-Zirkel', { circuit: ID.core }), X('q17', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('q18', 'ausdauer', 'Ausdauerlauf'), X('q19', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
+      [X('q20', 'dehnen', 'Dehnen', { circuit: ID.dehnen })]
+    ] } },
     { id: ID.saison, data: { name: 'Saison', tag: 'Coach', order: 1,
       why: [
         'Sprints (40/20) an 4 Tagen: Mittwoch 8 Runden, an Fußballtagen morgens nur 5, damit du abends frisch bist.',
@@ -191,7 +236,7 @@ const SportDefaults = (() => {
     ...circuits.map(c => ({ ...c, kind: 'circuit' })),
     ...plans.map(p => ({ ...p, kind: 'plan' })),
     { ...nutrition, kind: 'nutrition' },
-    { id: ID.settings, kind: 'settings', data: { activePlan: ID.saison } }
+    { id: ID.settings, kind: 'settings', data: { activePlan: ID.plusSaison } }
   ];
   // Version erhöhen, wenn sich die Startinhalte ändern: unveränderte Einträge werden dann ersetzt
   return { ID, items, version: 3 };
