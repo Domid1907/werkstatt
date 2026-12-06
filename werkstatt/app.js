@@ -1,6 +1,6 @@
 // Domis Werkstatt: Oberfläche. Alle Daten kommen aus dem lokalen Speicher, Sync läuft im Hintergrund.
 {
-const APP_VERSION = '2.1.2';
+const APP_VERSION = '2.1.3';
 const Store = Areas.werkstatt.store, Area = Areas.werkstatt.sync;
 // Konto kommt aus der gemeinsamen Cloud-Verbindung, der Abgleich aus diesem Bereich
 const Sync = { ...Cloud, now: Area.now, soon: Area.soon, on: Area.on, init: () => Cloud.init(),

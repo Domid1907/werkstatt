@@ -1,6 +1,6 @@
 // Lifestyle: Startscreen. Zeigt die Bereiche, verwaltet Konto und Sync für alle Bereiche gemeinsam.
 {
-const APP_VERSION = '2.1.2';
+const APP_VERSION = '2.1.3';
 const $ = id => document.getElementById(id);
 const list = Object.values(Areas);
 const states = new Map();
