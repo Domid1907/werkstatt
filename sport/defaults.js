@@ -38,22 +38,22 @@ const SportDefaults = (() => {
         { name: 'Bulgarische Kniebeuge', cue: 'Hinterer Fuß auf Stuhl oder Sofa, 3 s runter. 20 s pro Bein.' },
         { name: 'Skater Jumps', cue: 'Weit seitlich springen, auf einem Bein stabil landen.' },
         { name: 'Einbeinige Hüftbrücke', cue: 'Schulter am Boden, Hüfte hoch drücken, oben 1 s halten. 20 s pro Bein.' },
+        { name: 'Seitschritte mit Miniband', cue: 'Band über den Knien, leicht in die Hocke, seitlich gehen, Knie drücken nach außen.' },
         { name: 'Jumping Lunges', cue: 'Ausfallschritt, im Sprung die Beine wechseln.' },
         { name: 'Weitsprünge', cue: 'Beidbeinig nach vorne, Arme mitschwingen, stabil landen, zurück gehen.' },
-        { name: 'Russian Twist', cue: 'Oberkörper leicht zurück, mit Hantel schwerer.' },
         { name: 'Leg Raises', cue: 'Unterer Rücken bleibt am Boden, Beine langsam ablassen.' }
       ] } },
     { id: ID.powerB, data: {
       name: 'Power B: Oberkörper Druck & Zug', short: 'Power B', color: 'sky', mode: 'zirkel', work: 40, rest: 20, rounds: 2, blockRest: 90, prep: 10,
-      note: 'Körpergewicht und Band, 4 Zug- und 3 Druckübungen. Wichtig für die Schulter beim Angriffsschlag. Band oben und auf Brusthöhe befestigen (Türanker). Steigern: kürzer greifen, stärkeres Band.',
+      note: '4 Zug-, 3 Druckübungen, nur Körpergewicht, Tisch, Rucksack und Miniband. Wichtig für die Schulter beim Angriffsschlag. Steigern: Füße beim Tisch-Rudern weiter vor, Rucksack schwerer, stärkeres Miniband.',
       exercises: [
         { name: 'Explosive Liegestütz', cue: 'Kraftvoll hochdrücken, Hände kurz lösen. Zu schwer: normale Liegestütz.' },
-        { name: 'Rudern am Band', cue: 'Band auf Brusthöhe, Ellbogen eng nach hinten ziehen, Schulterblätter zusammen.' },
+        { name: 'Tisch-Rudern', cue: 'Unter einen stabilen Tisch legen, Tischkante greifen, Brust zur Kante ziehen, Körper gerade.' },
         { name: 'Pike Push-ups', cue: 'Hüfte hoch, Kopf Richtung Boden zwischen die Hände. Trainiert die Schultern.' },
-        { name: 'Face Pulls (Band)', cue: 'Band auf Kopfhöhe, zum Gesicht ziehen, Ellbogen hoch und weit auseinander.' },
+        { name: 'Rucksack-Rudern', cue: 'Rucksack mit Büchern oder Wasserflaschen, vorgebeugt, Rücken gerade, zum Bauch ziehen.' },
         { name: 'Enge Liegestütz', cue: 'Hände unter den Schultern, Ellbogen nah am Körper. Trainiert den Trizeps.' },
-        { name: 'Latzug am Band', cue: 'Band oben befestigt, kniend zur Brust ziehen, Schulterblätter nach unten.' },
-        { name: 'Band Pull-Aparts', cue: 'Arme gestreckt vor der Brust, Band auseinanderziehen bis zur Brust.' },
+        { name: 'Superman-Zug', cue: 'Bauchlage, Arme gestreckt nach vorne, dann zum W nach hinten ziehen, Brust leicht abheben.' },
+        { name: 'Außenrotation mit Miniband', cue: 'Miniband um die Handgelenke, Ellbogen am Körper, Unterarme nach außen drehen.' },
         { name: 'Shoulder Taps', cue: 'Hohe Plank, abwechselnd Schulter antippen, Hüfte kippt nicht.' }
       ] } },
     { id: ID.core, data: {
@@ -108,7 +108,7 @@ const SportDefaults = (() => {
       why: [
         'Sprints (40/20) an 4 Tagen: Mittwoch 8 Runden, an Fußballtagen morgens nur 5, damit du abends frisch bist.',
         'Montag nach dem Spiel nur Oberkörper, Beine erholen sich. Samstag Ruhetag mit Dehnen.',
-        'Power A und B ohne Hanteln: Sprünge, einbeinige Übungen und Bänder. Explosiv statt monoton, mit Zugübungen für Rücken und Schulter.',
+        'Power A und B ohne Hanteln: Sprünge, einbeinige Übungen, Minibänder, Tisch-Rudern. Explosiv statt monoton, mit Zugübungen für Rücken und Schulter.',
         'Dein Core-Zirkel bleibt im Timer, Core steckt jetzt aber auch in Power A und B.'
       ],
       days: [
