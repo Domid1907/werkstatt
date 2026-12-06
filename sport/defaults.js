@@ -89,37 +89,41 @@ const SportDefaults = (() => {
   let n = 0;
   const S = (cat, title, extra) => ({ id: 's' + (++n), cat, title, ...(extra || {}) });
   const D = () => S('dehnen', 'Dehnen', { circuit: ID.dehnen });
+  // Neue Sitzungen bekommen feste IDs, damit die Häkchen bestehender Sitzungen gültig bleiben
+  const X = (id, cat, title, extra) => ({ id, cat, title, ...(extra || {}) });
+  const SPRINT_LANG = '10 min einlaufen, 3 Steigerungsläufe, dann 8 × 30 m maximal. Zurück gehen, 1 min Pause.';
+  const SPRINT_KURZ = '5 min einlaufen, 5 × 20 m maximal, volle Pause. Nicht bis zur Erschöpfung, abends ist Training.';
   const plans = [
     { id: ID.saison, data: { name: 'Saison', tag: 'Coach', order: 1,
       why: [
-        'Keine Sprints mehr an Fußballtagen und ein echter Ruhetag: weniger Verletzungsrisiko.',
-        'Montag nach dem Spiel nur Oberkörper, Beine erholen sich.',
+        'Sprints an 4 Tagen: Mittwoch die volle Speed-Einheit, an Fußballtagen morgens kurz (5 × 20 m), damit du abends frisch bist.',
+        'Montag nach dem Spiel nur Oberkörper, Beine erholen sich. Samstag Ruhetag mit Dehnen.',
         'Power A und B mit Kurzhanteln: explosiv statt monoton, mit Zugübungen für Rücken und Schulter.',
         'Dein Core-Zirkel bleibt im Timer, Core steckt jetzt aber auch in Power A und B.'
       ],
       days: [
       [S('kraft', 'Power B: Oberkörper', { circuit: ID.powerB, detail: 'Tag nach dem Spiel: Beine schonen.' }), D()],
-      [S('team', 'Fußballtraining', { time: 'abends' }), D()],
-      [S('ausdauer', 'Sprints', { time: 'morgens', detail: '5 min einlaufen, 8 × 30 m, zurück gehen.' }), S('kraft', 'Power A: Beine & Rumpf', { circuit: ID.powerA }), D()],
-      [S('team', 'Fußballtraining', { time: 'abends' }), D()],
+      [X('n1', 'ausdauer', 'Sprints kurz', { time: 'morgens', detail: SPRINT_KURZ }), S('team', 'Fußballtraining', { time: 'abends' }), D()],
+      [S('ausdauer', 'Sprints', { time: 'morgens', detail: SPRINT_LANG }), S('kraft', 'Power A: Beine & Rumpf', { circuit: ID.powerA }), D()],
+      [X('n2', 'ausdauer', 'Sprints kurz', { time: 'morgens', detail: SPRINT_KURZ }), S('team', 'Fußballtraining', { time: 'abends' }), D()],
       [S('ausdauer', 'Seilspringen', { time: 'morgens', circuit: ID.seil }), S('kraft', 'Power B kompakt', { circuit: ID.powerB, rounds: 1, detail: '1 Durchgang, 2 Tage vor dem Spiel.' }), D()],
-      [S('frei', 'Ruhetag', { detail: 'Locker bewegen: Spaziergang, Beach ohne Druck.' })],
+      [S('frei', 'Ruhetag', { detail: 'Locker bewegen: Spaziergang, Beach ohne Druck.' }), X('n3', 'dehnen', 'Dehnen', { circuit: ID.dehnen })],
       [S('team', 'Spiel'), D()]
     ] } },
     { id: ID.neben, data: { name: 'Nicht-Saison', tag: 'Coach', order: 2,
       why: [
-        '3 Krafttage (Power A, B, Ganzkörper kompakt): Hier baust du die meiste Muskulatur auf.',
-        'Ausdauer abwechselnd intensiv (Sprints, Intervalle) und locker (Schwimmen, langer Lauf).',
-        'Sonntag frei für Wandern oder Beach, ohne dass etwas ausfällt.'
+        '3 Sprinttage (einmal Bergsprints) plus Intervall-Lauf: Schnelligkeit und Beinkraft.',
+        '3 Krafttage (Power A, B, Ganzkörper kompakt): Hier baust du die meiste Muskulatur auf. Sprints immer vor der Kraft, solange die Beine frisch sind.',
+        'Sonntag Ruhetag mit Dehnen, Wandern oder Beach optional.'
       ],
       days: [
-      [S('ausdauer', 'Sprints', { time: 'morgens', detail: '5 min einlaufen, 8 × 30 m, zurück gehen.' }), S('kraft', 'Power A: Beine & Rumpf', { circuit: ID.powerA }), D()],
-      [S('ausdauer', 'Schwimmen', { detail: '30 bis 40 min, davon 6 × 1 Bahn zügig.' }), D()],
-      [S('ausdauer', 'Seilspringen', { time: 'morgens', circuit: ID.seil }), S('kraft', 'Power B: Oberkörper', { circuit: ID.powerB }), D()],
+      [S('ausdauer', 'Sprints', { time: 'morgens', detail: SPRINT_LANG }), S('kraft', 'Power A: Beine & Rumpf', { circuit: ID.powerA }), D()],
+      [X('n4', 'ausdauer', 'Seilspringen', { time: 'morgens', circuit: ID.seil }), S('ausdauer', 'Schwimmen', { detail: '30 bis 40 min, davon 6 × 1 Bahn zügig.' }), D()],
+      [S('ausdauer', 'Bergsprints', { time: 'morgens', detail: '10 min einlaufen, 6 bis 8 × 10 s Bergsprint maximal, gehend zurück.' }), S('kraft', 'Power B: Oberkörper', { circuit: ID.powerB }), D()],
       [S('ausdauer', 'Intervall-Lauf', { detail: '10 min einlaufen, 6 × 2 min zügig, 2 min locker.' }), D()],
-      [S('kraft', 'Power A kompakt', { circuit: ID.powerA, rounds: 1 }), S('kraft', 'Power B kompakt', { circuit: ID.powerB, rounds: 1 }), D()],
+      [X('n5', 'ausdauer', 'Sprints', { time: 'morgens', detail: SPRINT_LANG }), S('kraft', 'Power A kompakt', { circuit: ID.powerA, rounds: 1 }), S('kraft', 'Power B kompakt', { circuit: ID.powerB, rounds: 1 }), D()],
       [S('ausdauer', 'Ausdauerlauf', { detail: '45 bis 60 min locker, du kannst dabei reden.' }), D()],
-      [S('frei', 'Ruhetag', { detail: 'Optional: Wandern, Beachvolleyball, Basketball.' })]
+      [S('frei', 'Ruhetag', { detail: 'Optional: Wandern, Beachvolleyball, Basketball.' }), X('n6', 'dehnen', 'Dehnen', { circuit: ID.dehnen })]
     ] } },
     { id: ID.origSaison, data: { name: 'Saison', tag: 'Original', order: 3, days: [
       [S('ausdauer', 'Sprints', { time: 'morgens' }), S('kraft', 'Core-Zirkel', { circuit: ID.core }), D()],
@@ -179,5 +183,6 @@ const SportDefaults = (() => {
     { ...nutrition, kind: 'nutrition' },
     { id: ID.settings, kind: 'settings', data: { activePlan: ID.saison } }
   ];
-  return { ID, items };
+  // Version erhöhen, wenn sich die Startinhalte ändern: unveränderte Einträge werden dann ersetzt
+  return { ID, items, version: 2 };
 })();
