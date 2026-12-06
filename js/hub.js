@@ -1,6 +1,6 @@
 // Lifestyle: Startscreen. Zeigt die Bereiche, verwaltet Konto und Sync für alle Bereiche gemeinsam.
 {
-const APP_VERSION = '2.1.3';
+const APP_VERSION = '2.2.0';
 const $ = id => document.getElementById(id);
 const list = Object.values(Areas);
 const states = new Map();
@@ -15,6 +15,9 @@ async function counts() {
     const w = await n(Areas.werkstatt), r = await n(Areas.rezepte);
     $('nWerk').textContent = w === 1 ? '1 Idee' : w + ' Ideen';
     $('nRez').textContent = r === 1 ? '1 Rezept' : r + ' Rezepte';
+    const t = (await Areas.reisen.store.all()).filter(x => !x.deleted);
+    const sp = t.filter(x => x.kind === 'spot').length, la = new Set(t.filter(x => x.kind === 'country').map(x => x.data && x.data.cc)).size;
+    if (sp || la) $('nReise').textContent = (sp === 1 ? '1 Spot' : sp + ' Spots') + (la ? ' · ' + la + ' bereist' : '');
   } catch (e) {}
 }
 

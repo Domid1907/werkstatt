@@ -1,4 +1,4 @@
--- Lifestyle (Werkstatt, Rezepte, Sport): im Supabase SQL Editor ausführen. Mehrfaches Ausführen schadet nicht.
+-- Lifestyle (Werkstatt, Rezepte, Sport, Reisen): im Supabase SQL Editor ausführen. Mehrfaches Ausführen schadet nicht.
 
 -- 1) Tabelle für Ideen
 create table if not exists public.ideas (
@@ -112,3 +112,32 @@ create policy "eigener Sport lesen" on public.sport for select to authenticated 
 create policy "eigener Sport anlegen" on public.sport for insert to authenticated with check ((select auth.uid()) = user_id);
 create policy "eigener Sport ändern" on public.sport for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy "eigener Sport löschen" on public.sport for delete to authenticated using ((select auth.uid()) = user_id);
+
+-- 6) Tabelle für Reisen (Spots und bereiste Länder). Inhalt als JSON in "data", Art in "kind" ("spot" oder "country").
+--    Ein Spot kann bis zu 6 Fotos haben, ihre IDs stehen in "photo_ids" (Dateien im Bucket "photos").
+create table if not exists public.travel (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  kind text not null default '',
+  data jsonb not null default '{}'::jsonb,
+  photo_ids text[] not null default '{}',
+  created_at bigint not null,
+  updated_at bigint not null,
+  deleted boolean not null default false,
+  server_updated timestamptz not null default now()
+);
+create index if not exists travel_user_server_updated on public.travel (user_id, server_updated);
+drop trigger if exists travel_touch on public.travel;
+create trigger travel_touch before insert or update on public.travel
+for each row execute function public.ideas_touch();
+
+alter table public.travel enable row level security;
+grant select, insert, update, delete on public.travel to authenticated;
+drop policy if exists "eigene Reisen lesen" on public.travel;
+drop policy if exists "eigene Reisen anlegen" on public.travel;
+drop policy if exists "eigene Reisen ändern" on public.travel;
+drop policy if exists "eigene Reisen löschen" on public.travel;
+create policy "eigene Reisen lesen" on public.travel for select to authenticated using ((select auth.uid()) = user_id);
+create policy "eigene Reisen anlegen" on public.travel for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "eigene Reisen ändern" on public.travel for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "eigene Reisen löschen" on public.travel for delete to authenticated using ((select auth.uid()) = user_id);
