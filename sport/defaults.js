@@ -45,12 +45,12 @@ const SportDefaults = (() => {
       ] } },
     { id: ID.powerB, data: {
       name: 'Power B: Oberkörper Druck & Zug', short: 'Power B', color: 'sky', mode: 'zirkel', work: 40, rest: 20, rounds: 2, blockRest: 90, prep: 10,
-      note: '4 Zug-, 3 Druckübungen, nur Körpergewicht, Tisch, Rucksack und Miniband. Wichtig für die Schulter beim Angriffsschlag. Steigern: Füße beim Tisch-Rudern weiter vor, Rucksack schwerer, stärkeres Miniband.',
+      note: '4 Zug-, 3 Druckübungen, nur Körpergewicht und Miniband. Wichtig für die Schulter beim Angriffsschlag. Steigern: oben 2 s halten, stärkeres Miniband.',
       exercises: [
         { name: 'Explosive Liegestütz', cue: 'Kraftvoll hochdrücken, Hände kurz lösen. Zu schwer: normale Liegestütz.' },
-        { name: 'Tisch-Rudern', cue: 'Unter einen stabilen Tisch legen, Tischkante greifen, Brust zur Kante ziehen, Körper gerade.' },
+        { name: 'Y-T-Heben in Bauchlage', cue: 'Bauchlage, Arme gestreckt abwechselnd als Y und als T anheben, Daumen zeigen nach oben.' },
         { name: 'Pike Push-ups', cue: 'Hüfte hoch, Kopf Richtung Boden zwischen die Hände. Trainiert die Schultern.' },
-        { name: 'Rucksack-Rudern', cue: 'Rucksack mit Büchern oder Wasserflaschen, vorgebeugt, Rücken gerade, zum Bauch ziehen.' },
+        { name: 'Pull-Aparts mit Miniband', cue: 'Miniband in beide Hände, Arme gestreckt vor der Brust, auseinanderziehen, Schulterblätter zusammen.' },
         { name: 'Enge Liegestütz', cue: 'Hände unter den Schultern, Ellbogen nah am Körper. Trainiert den Trizeps.' },
         { name: 'Superman-Zug', cue: 'Bauchlage, Arme gestreckt nach vorne, dann zum W nach hinten ziehen, Brust leicht abheben.' },
         { name: 'Außenrotation mit Miniband', cue: 'Miniband um die Handgelenke, Ellbogen am Körper, Unterarme nach außen drehen.' },
@@ -108,7 +108,7 @@ const SportDefaults = (() => {
       why: [
         'Sprints (40/20) an 4 Tagen: Mittwoch 8 Runden, an Fußballtagen morgens nur 5, damit du abends frisch bist.',
         'Montag nach dem Spiel nur Oberkörper, Beine erholen sich. Samstag Ruhetag mit Dehnen.',
-        'Power A und B ohne Hanteln: Sprünge, einbeinige Übungen, Minibänder, Tisch-Rudern. Explosiv statt monoton, mit Zugübungen für Rücken und Schulter.',
+        'Power A und B ohne Hanteln: Sprünge, einbeinige Übungen, Minibänder. Explosiv statt monoton, mit Zugübungen für Rücken und Schulter.',
         'Dein Core-Zirkel bleibt im Timer, Core steckt jetzt aber auch in Power A und B.'
       ],
       days: [
