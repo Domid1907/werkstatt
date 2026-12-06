@@ -1,15 +1,15 @@
-// Lokaler Speicher (IndexedDB): Ideen, Fotos und Metadaten. Funktioniert komplett offline.
-const Store = (() => {
-  const DB_NAME = 'domis-werkstatt', VERSION = 1;
+// Lokaler Speicher (IndexedDB) für einen Bereich: Einträge, Fotos und Metadaten. Funktioniert komplett offline.
+// Jeder Bereich hat seine eigene Datenbank, z. B. makeStore('domis-werkstatt', 'ideas').
+function makeStore(dbName, items) {
   let dbp = null;
 
   function open() {
     if (dbp) return dbp;
     dbp = new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, VERSION);
+      const req = indexedDB.open(dbName, 1);
       req.onupgradeneeded = () => {
         const d = req.result;
-        if (!d.objectStoreNames.contains('ideas')) d.createObjectStore('ideas', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains(items)) d.createObjectStore(items, { keyPath: 'id' });
         if (!d.objectStoreNames.contains('photos')) d.createObjectStore('photos', { keyPath: 'id' });
         if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta');
       };
@@ -34,10 +34,10 @@ const Store = (() => {
   }
 
   return {
-    allIdeas: () => tx('ideas', 'readonly', s => s.getAll()),
-    getIdea: id => tx('ideas', 'readonly', s => s.get(id)),
-    putIdea: idea => tx('ideas', 'readwrite', s => s.put(idea)),
-    removeIdea: id => tx('ideas', 'readwrite', s => s.delete(id)),
+    all: () => tx(items, 'readonly', s => s.getAll()),
+    get: id => tx(items, 'readonly', s => s.get(id)),
+    put: item => tx(items, 'readwrite', s => s.put(item)),
+    remove: id => tx(items, 'readwrite', s => s.delete(id)),
     getPhoto: id => tx('photos', 'readonly', s => s.get(id)),
     putPhoto: rec => tx('photos', 'readwrite', s => s.put(rec)),
     removePhoto: id => tx('photos', 'readwrite', s => s.delete(id)),
@@ -49,4 +49,4 @@ const Store = (() => {
         const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
       }))
   };
-})();
+}

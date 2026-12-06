@@ -1,4 +1,4 @@
--- Domis Werkstatt: einmalig im Supabase SQL Editor ausführen.
+-- Lifestyle (Werkstatt, Rezepte): im Supabase SQL Editor ausführen. Mehrfaches Ausführen schadet nicht.
 
 -- 1) Tabelle für Ideen
 create table if not exists public.ideas (
@@ -55,3 +55,33 @@ create policy "eigene Fotos ändern" on storage.objects for update to authentica
   using (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
 create policy "eigene Fotos löschen" on storage.objects for delete to authenticated
   using (bucket_id = 'photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- 4) Tabelle für Rezepte (Bereich "Rezepte")
+create table if not exists public.recipes (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  title text not null default '',
+  ingredients text not null default '',
+  steps text not null default '',
+  link text not null default '',
+  photo_id text,
+  created_at bigint not null,
+  updated_at bigint not null,
+  deleted boolean not null default false,
+  server_updated timestamptz not null default now()
+);
+create index if not exists recipes_user_server_updated on public.recipes (user_id, server_updated);
+drop trigger if exists recipes_touch on public.recipes;
+create trigger recipes_touch before insert or update on public.recipes
+for each row execute function public.ideas_touch();
+
+alter table public.recipes enable row level security;
+grant select, insert, update, delete on public.recipes to authenticated;
+drop policy if exists "eigene Rezepte lesen" on public.recipes;
+drop policy if exists "eigene Rezepte anlegen" on public.recipes;
+drop policy if exists "eigene Rezepte ändern" on public.recipes;
+drop policy if exists "eigene Rezepte löschen" on public.recipes;
+create policy "eigene Rezepte lesen" on public.recipes for select to authenticated using ((select auth.uid()) = user_id);
+create policy "eigene Rezepte anlegen" on public.recipes for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "eigene Rezepte ändern" on public.recipes for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "eigene Rezepte löschen" on public.recipes for delete to authenticated using ((select auth.uid()) = user_id);
