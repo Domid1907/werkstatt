@@ -1,9 +1,12 @@
-// Service Worker: hält die App offline verfügbar. Bei jeder Änderung an der App VERSION erhöhen.
-const VERSION = 'werkstatt-v1.0.2';
+// Service Worker: hält die ganze App (Startscreen und alle Bereiche) offline verfügbar.
+// Bei jeder Änderung an der App VERSION erhöhen.
+const VERSION = 'lifestyle-v2.0.0';
 const SHELL = [
-  './', 'index.html', 'css/app.css', 'config.js', 'js/store.js', 'js/sync.js', 'js/app.js',
-  'vendor/supabase-2.119.0.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+  './', 'index.html', 'css/hub.css', 'js/hub.js',
+  'config.js', 'js/store.js', 'js/sync.js', 'js/areas.js', 'vendor/supabase-2.119.0.js', 'manifest.webmanifest',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'werkstatt/', 'werkstatt/index.html', 'werkstatt/app.css', 'werkstatt/app.js',
+  'rezepte/', 'rezepte/index.html', 'rezepte/app.css', 'rezepte/app.js'
 ];
 const FONTS = 'werkstatt-fonts';
 
@@ -12,7 +15,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(k => k.startsWith('werkstatt-') && k !== VERSION && k !== FONTS).map(k => caches.delete(k))
+    keys.filter(k => (k.startsWith('werkstatt-') || k.startsWith('lifestyle-')) && k !== VERSION && k !== FONTS).map(k => caches.delete(k))
   )).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {

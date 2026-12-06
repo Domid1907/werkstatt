@@ -1,6 +1,10 @@
 // Domis Werkstatt: Oberfläche. Alle Daten kommen aus dem lokalen Speicher, Sync läuft im Hintergrund.
 {
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '2.0.0';
+const Store = Areas.werkstatt.store, Area = Areas.werkstatt.sync;
+// Konto kommt aus der gemeinsamen Cloud-Verbindung, der Abgleich aus diesem Bereich
+const Sync = { ...Cloud, now: Area.now, soon: Area.soon, on: Area.on, init: () => Cloud.init(),
+  signOut: async () => { await Cloud.signOut(); Area.now(); } };
 const $ = id => document.getElementById(id);
 const PH = '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -10,7 +14,7 @@ const urls = new Map(); // photoId -> object URL
 function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3200); }
 
 async function load() {
-  ideas = (await Store.allIdeas()).filter(i => !i.deleted).sort((a, b) => b.updatedAt - a.updatedAt);
+  ideas = (await Store.all()).filter(i => !i.deleted).sort((a, b) => b.updatedAt - a.updatedAt);
   for (const p of await Store.allPhotos()) if (!urls.has(p.id) && p.blob) urls.set(p.id, URL.createObjectURL(p.blob));
   loaded = true; render();
 }
@@ -129,7 +133,7 @@ async function save(ev) {
   if (!title) { $('fTitle').focus(); toast('Bitte gib einen Titel ein.'); return; }
   saving = true; $('eSave').disabled = true;
   try {
-    const old = editing ? await Store.getIdea(editing) : null;
+    const old = editing ? await Store.get(editing) : null;
     let photoId = old?.photoId || '';
     if (newPhoto) {
       const pid = Store.uuid();
@@ -142,7 +146,7 @@ async function save(ev) {
     const idea = { id: old?.id || Store.uuid(), title, tags: [...new Set($('fTags').value.split(',').map(s => s.trim()).filter(Boolean))].slice(0, 12),
       tools: $('fTools').value, materials: $('fMat').value, steps: $('fSteps').value, link: normLink($('fLink').value),
       photoId, createdAt: old?.createdAt || now, updatedAt: now, deleted: false, dirty: true };
-    await Store.putIdea(idea);
+    await Store.put(idea);
     current = idea.id; await load(); show('detail'); renderDetail(); toast('Gespeichert');
     Sync.soon();
   } catch (e) { toast('Speichern fehlgeschlagen: ' + (e?.message || e)); }
@@ -150,8 +154,8 @@ async function save(ev) {
 }
 async function del() {
   $('dlg').hidden = true;
-  const i = await Store.getIdea(editing); if (!i) return;
-  await Store.putIdea({ ...i, deleted: true, dirty: true, updatedAt: Date.now() });
+  const i = await Store.get(editing); if (!i) return;
+  await Store.put({ ...i, deleted: true, dirty: true, updatedAt: Date.now() });
   if (i.photoId) { await Store.removePhoto(i.photoId); urls.delete(i.photoId); }
   await load(); show('list'); renderList(); toast('Idee gelöscht'); Sync.soon();
 }
@@ -178,14 +182,14 @@ async function importAll(e) {
     let n = 0;
     for (const x of data.ideas) {
       if (!x || typeof x.id !== 'string' || typeof x.title !== 'string') continue;
-      const local = await Store.getIdea(x.id);
+      const local = await Store.get(x.id);
       if (local && local.updatedAt >= (x.updatedAt || 0)) continue;
       let photoId = typeof x.photoId === 'string' ? x.photoId : '';
       if (photoId && typeof x.photo === 'string' && x.photo.startsWith('data:image/')) {
         const blob = await (await fetch(x.photo)).blob();
         await Store.putPhoto({ id: photoId, blob, uploaded: false });
       }
-      await Store.putIdea({ id: x.id, title: x.title, tags: Array.isArray(x.tags) ? x.tags.map(String) : [], tools: String(x.tools || ''),
+      await Store.put({ id: x.id, title: x.title, tags: Array.isArray(x.tags) ? x.tags.map(String) : [], tools: String(x.tools || ''),
         materials: String(x.materials || ''), steps: String(x.steps || ''), link: String(x.link || ''), photoId,
         createdAt: Number(x.createdAt) || Date.now(), updatedAt: Number(x.updatedAt) || Date.now(), deleted: false, dirty: true });
       n++;
@@ -253,7 +257,6 @@ setInterval(() => { if (document.visibilityState === 'visible') Sync.now(); }, 1
 (async () => {
   try { await load(); } catch (e) { toast('Lokaler Speicher nicht verfügbar.'); }
   await Sync.init(); Sync.now();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  registerApp('../');
 })();
 }

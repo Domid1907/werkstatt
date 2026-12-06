@@ -1,0 +1,91 @@
+/* VOICE: warm, ruhig, wie ein gut gekochtes Familienrezeptbuch
+   IDEA: gebundenes Kochbuch mit Inhaltsverzeichnis und Rezeptseiten auf Leinenpapier
+   PICTURE: das Rezeptfoto groß oben, im Verzeichnis kleine Fotos am Rand
+   COLOUR and TYPE: Leinen #FAF4E8, Tinte #2B2620, Olive #5C6B3A, Tomate #B0412E; Playfair Display + Lora
+   LAYOUT: eine Lesespalte bis 720px, Suche oben, Plus-Knopf unten rechts */
+:root{color-scheme:light;--bg:#FAF4E8;--paper:#FFFDF8;--ink:#2B2620;--mute:#7A6E60;--line:#E4D9C6;--olive:#5C6B3A;--olive2:#47542C;--red:#B0412E;--shadow:rgba(60,45,25,.12)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:env(safe-area-inset-top) 18px 120px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0 0}
+.home{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--olive);font-weight:600;font-size:15px;text-decoration:none}
+.sync{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--paper);font-size:13px;color:var(--mute);text-decoration:none}
+.sync i{width:8px;height:8px;border-radius:4px;background:#BDB09C;display:block}
+.sync[data-s=ok] i{background:var(--olive)}.sync[data-s=busy] i{background:#C8912E}.sync[data-s=err] i{background:var(--red)}
+/* Kopf */
+.mast{padding:14px 0 18px;text-align:center;border-bottom:1px solid var(--line)}
+.mast h1{font-size:clamp(40px,11vw,56px)}
+.mast p{margin:6px 0 0;color:var(--mute);font-style:italic;font-size:15px}
+.orn{display:block;margin:10px auto 0;color:var(--red)}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0}
+.search label{display:block;position:relative}
+.search input{width:100%;height:50px;border:1px solid var(--line);background:var(--paper);border-radius:25px;padding:0 46px;font-size:16px;-webkit-appearance:none;appearance:none}
+.search input:focus{outline:2px solid var(--olive);outline-offset:1px}
+.search svg{position:absolute;left:16px;top:15px;color:var(--mute)}
+.clr{position:absolute;right:3px;top:3px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:22px}
+/* Verzeichnis */
+.list{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:14px;align-items:center;width:100%;padding:10px 6px;border:0;border-bottom:1px dotted var(--line);background:none;text-align:left;border-radius:10px}
+.item:active{background:var(--paper)}
+.thumb{flex:none;width:68px;height:68px;border-radius:10px;overflow:hidden;background:#EFE5D3;display:flex;align-items:center;justify-content:center;color:#B9A98F;box-shadow:0 2px 6px var(--shadow)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.item h3{font-size:20px;font-weight:600}
+.item small{display:block;color:var(--mute);font-size:14px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small b{color:var(--red);font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:40px 10px;font-style:italic}
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));width:62px;height:62px;border-radius:50%;border:0;background:var(--olive);color:#fff;font-size:34px;line-height:1;box-shadow:0 6px 16px var(--shadow);z-index:6}
+/* Rezeptseite */
+.hero{width:calc(100% + 36px);margin:0 -18px;aspect-ratio:4/3;max-height:60vh;object-fit:cover;display:block;background:#EFE5D3}
+.page{background:var(--paper);border-radius:14px;padding:24px 20px 26px;position:relative;box-shadow:0 4px 14px var(--shadow);margin-top:12px}
+.hero+.page{margin-top:-34px}
+.page h2{font-size:clamp(30px,8vw,42px);text-align:center}
+.src{text-align:center;margin:8px 0 0;font-size:15px;overflow-wrap:anywhere}
+.src a{color:var(--olive);font-weight:600}
+.sec{font-family:'Playfair Display',Georgia,serif;font-size:22px;color:var(--red);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;border-top:1px solid var(--line)}
+.zut{list-style:none;margin:0;padding:0}
+.zut li{padding:7px 0 7px 22px;border-bottom:1px dotted var(--line);position:relative;overflow-wrap:anywhere}
+.zut li::before{content:"";position:absolute;left:4px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--olive)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:8px 0;overflow-wrap:anywhere}
+.steps li::before{content:counter(s);font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1;color:var(--red);font-weight:700}
+.none{color:var(--mute);font-style:italic;margin:0}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+/* Knöpfe */
+.btn{min-height:50px;padding:0 20px;border-radius:25px;border:0;background:var(--olive);color:#fff;font-weight:600;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:hover{background:var(--olive2)}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:none;color:var(--red);border:1px solid #E2BDB2}
+.btn.red{background:var(--red)}
+.round{position:absolute;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,253,248,.94);display:flex;align-items:center;justify-content:center;color:var(--ink);box-shadow:0 2px 8px var(--shadow)}
+.recwrap{position:relative}
+/* Formular */
+.form h2{font-size:34px;margin:14px 0 18px}
+#form{display:flex;flex-direction:column;gap:18px}
+.f{display:block}
+.lab{display:block;font-weight:600;margin-bottom:6px}
+.lab em{font-weight:400;color:var(--mute);font-size:14px}
+.f input,.f textarea{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:12px 14px;font-size:16px}
+.f textarea{min-height:150px;resize:vertical;line-height:1.5}
+.f textarea.tall{min-height:210px}
+.f input:focus,.f textarea:focus{outline:2px solid var(--olive);outline-offset:1px}
+.photo{border:1px dashed var(--line);border-radius:12px;background:var(--paper);padding:12px;display:flex;flex-direction:column;gap:12px}
+.photo .ph{aspect-ratio:4/3;border-radius:8px;background:#EFE5D3;display:flex;align-items:center;justify-content:center;color:#B9A98F;overflow:hidden}
+.photo .ph img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 130px}
+.pick{display:flex;align-items:center;justify-content:center;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;position:relative}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.pick:focus-within{outline:2px solid var(--olive)}
+/* Dialog, Hinweis */
+.overlay{position:fixed;inset:0;background:rgba(30,22,12,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+.dialog{background:var(--paper);border-radius:14px;padding:22px;max-width:380px;width:100%}
+.dialog h3{font-size:22px;margin-bottom:8px}
+.dialog p{margin:0 0 18px;color:var(--mute)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:15px;z-index:21;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){#vRec,#vList{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}

@@ -79,3 +79,4 @@ form.edit{display:flex;flex-direction:column;gap:18px;padding-top:20px}
 .panel h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:20px}
 .panel p{margin:0;color:var(--soft);font-size:15px}
 .panel .field input{background:var(--bg)}
+.home{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-10px 0 2px -6px;padding:0 6px;color:var(--acc);font-weight:600;font-size:15px;text-decoration:none}

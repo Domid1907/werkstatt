@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Domis Küche</title>
+<meta name="theme-color" content="#FAF4E8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lifestyle">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+
+<!-- Verzeichnis -->
+<section id="vList">
+  <div class="topbar">
+    <a class="home" href="../" aria-label="Zurück zum Startscreen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Lifestyle</a>
+    <a class="sync" id="syncBtn" href="../#konto" data-s="off" aria-label="Synchronisation und Konto"><i></i><span id="syncT">Nur lokal</span></a>
+  </div>
+  <header class="mast">
+    <h1>Domis Küche</h1>
+    <p id="count">Lädt …</p>
+    <svg class="orn" width="96" height="12" viewBox="0 0 96 12" aria-hidden="true"><path d="M0 6h36M60 6h36" stroke="currentColor"/><circle cx="48" cy="6" r="4.5" fill="none" stroke="currentColor"/><circle cx="48" cy="6" r="1.6" fill="currentColor"/></svg>
+  </header>
+  <div class="search">
+    <label>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Gericht oder Zutat, z. B. Nudel" autocomplete="off" aria-label="Nach Gericht oder Zutat suchen">
+      <button id="qx" class="clr" type="button" aria-label="Suche leeren" hidden>×</button>
+    </label>
+  </div>
+  <ul id="list" class="list"></ul>
+  <p id="empty" class="empty" hidden></p>
+  <button id="add" class="fab" type="button" aria-label="Neues Rezept">+</button>
+</section>
+
+<!-- Rezeptseite -->
+<section id="vRec" hidden></section>
+
+<!-- Bearbeiten -->
+<section id="vForm" class="form" hidden>
+  <div class="topbar"><button class="btn ghost" type="button" id="fCancel">Abbrechen</button></div>
+  <h2 id="fHead">Neues Rezept</h2>
+  <form id="form" novalidate>
+    <div class="f"><span class="lab">Foto</span>
+      <div class="photo">
+        <div class="ph" id="fPrev"></div>
+        <div class="row">
+          <label class="pick"><input type="file" accept="image/*" capture="environment" id="fCam">Kamera</label>
+          <label class="pick"><input type="file" accept="image/*" id="fGal">Galerie</label>
+        </div>
+        <button type="button" class="btn ghost" id="fRm" hidden>Foto entfernen</button>
+      </div>
+    </div>
+    <label class="f"><span class="lab">Name des Gerichts</span><input id="fName" type="text" maxlength="120" placeholder="z. B. Spinat-Lasagne"></label>
+    <label class="f"><span class="lab">Zutaten <em>eine pro Zeile</em></span><textarea id="fZut" placeholder="250 g Lasagneplatten&#10;400 g Blattspinat&#10;200 g Ricotta"></textarea></label>
+    <label class="f"><span class="lab">Zubereitung <em>ein Schritt pro Zeile</em></span><textarea id="fSteps" class="tall" placeholder="Ofen auf 180 °C vorheizen.&#10;Spinat mit Knoblauch andünsten."></textarea></label>
+    <label class="f"><span class="lab">Quelle <em>optional, Link zum Original</em></span><input id="fSrc" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></label>
+    <button class="btn" type="submit" id="fSave">Speichern</button>
+    <button class="btn danger" type="button" id="fDel" hidden>Rezept löschen</button>
+  </form>
+</section>
+
+</div>
+
+<div class="overlay" id="dlg" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <h3 id="dlgT">Rezept löschen?</h3><p id="dlgP"></p>
+  <div class="row"><button class="btn ghost" type="button" id="dlgNo">Behalten</button><button class="btn red" type="button" id="dlgYes">Löschen</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="../config.js"></script>
+<script src="../vendor/supabase-2.119.0.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/sync.js"></script>
+<script src="../js/areas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
