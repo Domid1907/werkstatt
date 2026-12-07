@@ -292,7 +292,7 @@ function startRun(cid, ctx) {
   // Im Klick freischalten, damit spätere Töne abgespielt werden dürfen
   for (const a of Object.values(SND)) { a.muted = true; const p = a.play(); if (p && p.then) p.then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; }); else a.muted = false; }
   const ph = phases(d);
-  R = { d, ph, total: ph.reduce((a, p) => a + p.dur, 0), start: Date.now(), paused: 0, pausedAt: 0, idx: -1, beeped: '', ctx: ctx || null };
+  R = { d, ph, total: ph.reduce((a, p) => a + p.dur, 0), start: Date.now(), paused: 0, pausedAt: 0, idx: -1, ctx: ctx || null };
   $('rBar').innerHTML = ph.filter(p => p.type === 'work').map(() => '<i></i>').join('');
   $('rDone').hidden = true; $('run').hidden = false; $('rPause').textContent = 'Pause';
   document.body.style.overflow = 'hidden';
@@ -307,7 +307,7 @@ function tick() {
   while (i < R.ph.length - 1 && t >= R.ph[i].dur) { t -= R.ph[i].dur; i++; }
   const p = R.ph[i], left = Math.ceil(p.dur - t);
   if (i !== R.idx) {
-    R.idx = i; R.beeped = '';
+    R.idx = i;
     $('run').dataset.p = p.type;
     if (p.type === 'work') { play('go'); vib(400); }
     if (p.type === 'rest') { play('rest'); vib([150, 100, 150]); say('Pause. Als Nächstes: ' + p.next.name); }
@@ -322,7 +322,6 @@ function tick() {
     const done = p.type === 'work' ? p.n : p.type === 'rest' ? p.n + 1 : 0;
     [...$('rBar').children].forEach((el, j) => { el.className = j < done ? 'on' : j === done && p.type === 'work' ? 'now' : ''; });
   }
-  if (left <= 3 && left >= 1 && R.beeped !== i + ':' + left && !R.pausedAt) { R.beeped = i + ':' + left; play('tick'); }
   $('rSecs').textContent = left;
   $('rLeft').textContent = 'Noch ' + clock(Math.max(0, R.total - elapsed()));
 }

@@ -73,8 +73,8 @@ const SportDefaults = (() => {
         { name: 'Superman-Zug', cue: 'Bauchlage, Arme nach vorne, dann zum W nach hinten ziehen.' }
       ] } },
     { id: ID.core, data: {
-      name: 'Dein Core-Zirkel (Original)', short: 'Core-Zirkel', color: 'sand', mode: 'serie', work: 20, rest: 10, rounds: 8, prep: 10,
-      note: 'Dein Plan 8x20x10: jede Übung 8 Runden à 20 s, 10 s Pause. 6 Übungen = 24 min.',
+      name: 'Dein Core-Zirkel (Original)', short: 'Core-Zirkel', color: 'sand', mode: 'zirkel', work: 20, rest: 10, rounds: 8, prep: 10,
+      note: 'Reihum: jede Übung 20 s, 10 s Pause, dann die nächste. 8 Runden durch alle 6 Übungen = 24 min.',
       exercises: [
         { name: 'Russian Twist' }, { name: 'Leg Raises' }, { name: 'Liegestütz' },
         { name: 'Squats' }, { name: 'Twists' }, { name: 'Shoulder Taps' }
@@ -239,5 +239,5 @@ const SportDefaults = (() => {
     { id: ID.settings, kind: 'settings', data: { activePlan: ID.plusSaison } }
   ];
   // Version erhöhen, wenn sich die Startinhalte ändern: unveränderte Einträge werden dann ersetzt
-  return { ID, items, version: 4 };
+  return { ID, items, version: 5 };
 })();
